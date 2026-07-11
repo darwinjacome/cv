@@ -5,7 +5,26 @@
       "Read(//d/Users/DARWIN/DEV/**)",
       "Bash(npx --yes create-next-app@latest landing-page --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm)",
       "Bash(cd \"D:/Users/DARWIN/DEV\" && ls -la LandingPage | head -30 && echo \"---remaining in landing-page---\" && ls -la landing-page 2>&1)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(pandoc -t markdown \"D:\\\\Users\\\\LIZ\\\\Downloads\\\\CV_darwin_jacome.docx\")",
+      "Bash(mkdir -p \"C:/Users/LIZ/AppData/Local/Temp/claude/D--Users-DARWIN-DEV-LandingPage/5a314120-2a5f-440b-9167-e76f55019219/scratchpad/cv_extract\")",
+      "Bash(unzip -o -q \"D:\\\\Users\\\\LIZ\\\\Downloads\\\\CV_darwin_jacome.docx\" -d unpacked)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(netstat -ano)",
+      "Bash(powershell -Command \"Get-Process -Id 29320 | Select-Object Id, ProcessName, Path, StartTime\")",
+      "Bash(powershell -Command \"\\(Get-CimInstance Win32_Process -Filter 'ProcessId=29320'\\).CommandLine\")",
+      "Bash(gh api *)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(curl -sS -o /dev/null -w \"HTTP %{http_code}\\\\n\" \"https://raw.githubusercontent.com/leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md\")",
+      "Bash(curl -sS \"https://raw.githubusercontent.com/leonxlnx/taste-skill/main/skills/taste-skill/SKILL.md\")",
+      "Bash(mkdir -p \"D:/Users/DARWIN/DEV/LandingPage/.claude/skills/taste-skill\")",
+      "WebSearch",
+      "Bash(cp \"C:/Users/LIZ/AppData/Local/Temp/motion-skill-check.md\" \"D:/Users/DARWIN/DEV/LandingPage/.claude/skills/motion-dev-animations/SKILL.md\" && echo done)",
+      "Bash(npm install *)",
+      "Bash(cd /tmp)",
+      "Bash(curl -sS --ssl-no-revoke --max-time 20 \"https://cdn.jsdelivr.net/npm/simple-icons@13/icons/dotnet.svg\")",
+      "Bash(npx tsc *)",
+      "Bash(npx eslint *)"
     ]
   }
 }
