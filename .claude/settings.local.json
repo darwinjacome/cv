@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm)",
+      "Read(//d/Users/DARWIN/DEV/**)",
+      "Bash(npx --yes create-next-app@latest landing-page --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm)",
+      "Bash(cd \"D:/Users/DARWIN/DEV\" && ls -la LandingPage | head -30 && echo \"---remaining in landing-page---\" && ls -la landing-page 2>&1)",
+      "Bash(npm run *)"
+    ]
+  }
+}
