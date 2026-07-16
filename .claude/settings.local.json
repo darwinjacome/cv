@@ -24,7 +24,8 @@
       "Bash(cd /tmp)",
       "Bash(curl -sS --ssl-no-revoke --max-time 20 \"https://cdn.jsdelivr.net/npm/simple-icons@13/icons/dotnet.svg\")",
       "Bash(npx tsc *)",
-      "Bash(npx eslint *)"
+      "Bash(npx eslint *)",
+      "Bash(grep -iE \"Original\\\\.js$|Plain\\\\.js$\")"
     ]
   }
 }

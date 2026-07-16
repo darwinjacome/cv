@@ -18,6 +18,8 @@ import Css3Original from "devicons-react/lib/icons/Css3Original";
 import BootstrapOriginal from "devicons-react/lib/icons/BootstrapOriginal";
 import MicrosoftsqlserverPlain from "devicons-react/lib/icons/MicrosoftsqlserverPlain";
 import MysqlOriginal from "devicons-react/lib/icons/MysqlOriginal";
+import OracleOriginal from "devicons-react/lib/icons/OracleOriginal";
+import PostgresqlOriginal from "devicons-react/lib/icons/PostgresqlOriginal";
 import EntityframeworkcoreOriginal from "devicons-react/lib/icons/EntityframeworkcoreOriginal";
 import AzureOriginal from "devicons-react/lib/icons/AzureOriginal";
 import GitOriginal from "devicons-react/lib/icons/GitOriginal";
@@ -39,17 +41,19 @@ const brandIcons: Record<string, IconType> = {
   TypeScript: TypescriptOriginal,
   JavaScript: JavascriptOriginal,
   HTML5: Html5Original,
-  CSS3: Css3Original,
+  CSS: Css3Original,
   Bootstrap: BootstrapOriginal,
   "SQL Server": MicrosoftsqlserverPlain,
   MySQL: MysqlOriginal,
+  Oracle: OracleOriginal,
+  PostgreSQL: PostgresqlOriginal,
   "ADO.NET": DotNetOriginal,
   "Entity Framework": EntityframeworkcoreOriginal,
   "Microsoft Azure": AzureOriginal,
   "Git (branching strategy, workflows)": GitOriginal,
   RabbitMQ: RabbitmqOriginal,
   "GitHub Copilot": GithubOriginal,
-  "Visual Studio 2022": VisualstudioOriginal,
+  "Visual Studio 2026": VisualstudioOriginal,
   "VS Code": VscodeOriginal,
   Postman: PostmanOriginal,
 };
@@ -60,6 +64,7 @@ type Glyph = "ui" | "ai" | "chart" | "report" | "api" | "code";
 const fallbackKind: Record<string, Glyph> = {
   DevExpress: "ui",
   Syncfusion: "ui",
+  Telerik: "ui",
   "Integración de LLMs en flujos de desarrollo": "ai",
   "Power BI": "chart",
   "Stimulsoft Reports": "report",
@@ -70,8 +75,8 @@ const fallbackKind: Record<string, Glyph> = {
 
 function FallbackIcon({ kind }: { kind: Glyph }) {
   const common = {
-    width: 18,
-    height: 18,
+    width: 22,
+    height: 22,
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
@@ -136,11 +141,11 @@ function SkillPill({ label }: { label: string }) {
   return (
     <span className="skill-pill inline-flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink-soft transition-colors hover:border-accent hover:text-ink">
       <span
-        className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center ${
+        className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center ${
           Brand ? "" : "text-accent"
         }`}
       >
-        {Brand ? <Brand size={18} /> : <FallbackIcon kind={kind} />}
+        {Brand ? <Brand size={22} /> : <FallbackIcon kind={kind} />}
       </span>
       <span>{label}</span>
     </span>

@@ -1,16 +1,26 @@
 import { CountUp } from "@/components/count-up";
 import { ExperienceRow } from "@/components/experience-row";
 import { FeaturedProjects } from "@/components/featured-projects";
+import { AltarisShowcase } from "@/components/altaris-showcase";
 import { Hero } from "@/components/hero";
+import { Profile } from "@/components/profile";
 import { Reveal } from "@/components/reveal";
 import { Skills } from "@/components/skills";
-import { education, experience, profile, stats } from "@/data/cv";
+import {
+  education,
+  experience,
+  personalProjects,
+  profile,
+  stats,
+  workProjects,
+} from "@/data/cv";
 
 const navItems = [
   { href: "#perfil", label: "Perfil" },
   { href: "#proyectos", label: "Proyectos" },
   { href: "#experiencia", label: "Experiencia" },
   { href: "#stack", label: "Stack" },
+  { href: "#formacion", label: "Formación" },
 ];
 
 function SectionHeading({
@@ -88,21 +98,37 @@ export default function Home() {
           <Reveal>
             <SectionHeading eyebrow="Perfil">Perfil profesional</SectionHeading>
           </Reveal>
-          <Reveal delay={80}>
-            <p className="mt-8 max-w-3xl font-display text-xl leading-relaxed text-ink sm:text-[1.5rem] sm:leading-relaxed">
-              {profile.summary}
-            </p>
-          </Reveal>
+          <Profile />
         </section>
 
         {/* Featured projects */}
         <section id="proyectos" className="scroll-mt-24 border-b border-line py-16 sm:py-24">
+          {/* Proyectos personales */}
           <Reveal>
-            <SectionHeading eyebrow="Proyectos">Proyectos destacados</SectionHeading>
+            <SectionHeading eyebrow="Proyectos">Personales Recientes</SectionHeading>
           </Reveal>
-          <div className="mt-10">
-            <FeaturedProjects />
-          </div>
+          <Reveal delay={80}>
+            <div className="mt-10">
+              <AltarisShowcase />
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className="mt-4">
+              <FeaturedProjects projects={personalProjects} />
+            </div>
+          </Reveal>
+
+          {/* Proyectos laborales */}
+          <Reveal delay={60}>
+            <h2 className="mt-16 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Laborales
+            </h2>
+          </Reveal>
+          <Reveal delay={80}>
+            <div className="mt-8">
+              <FeaturedProjects projects={workProjects} />
+            </div>
+          </Reveal>
         </section>
 
         {/* Experience */}
@@ -111,10 +137,10 @@ export default function Home() {
             <SectionHeading eyebrow="Trayectoria">Experiencia profesional</SectionHeading>
           </Reveal>
 
-          <div className="mt-12 border-l border-line">
+          <div className="mt-12">
             {experience.map((item, i) => (
               <Reveal key={item.company + item.period} delay={i * 40}>
-                <ExperienceRow item={item} />
+                <ExperienceRow item={item} isLast={i === experience.length - 1} />
               </Reveal>
             ))}
           </div>
@@ -132,7 +158,7 @@ export default function Home() {
         </section>
 
         {/* Education */}
-        <section className="py-16 sm:py-24">
+        <section id="formacion" className="scroll-mt-24 py-16 sm:py-24">
           <Reveal>
             <SectionHeading eyebrow="Formación">Educación</SectionHeading>
           </Reveal>
@@ -155,7 +181,7 @@ export default function Home() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-6 py-10 font-mono text-xs tracking-[0.06em] text-ink-faint sm:flex-row sm:items-center sm:justify-between sm:px-10">
-          <span>© {new Date().getFullYear()} Darwin Jácome Zavala</span>
+          <span>© {new Date().getFullYear()} {profile.name}</span>
           <div className="flex gap-6">
             <a
               href={`mailto:${profile.email}`}

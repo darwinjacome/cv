@@ -17,6 +17,7 @@ const item: Variants = {
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const waNumber = profile.phone.replace(/\D/g, "");
   const motionProps = reduce
     ? {}
     : { variants: container, initial: "hidden" as const, animate: "show" as const };
@@ -25,7 +26,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="grid grid-cols-1 scroll-mt-24 items-center gap-12 py-16 sm:py-24 md:grid-cols-[1.15fr_0.85fr] md:gap-16"
+      className="grid grid-cols-1 scroll-mt-24 items-center gap-12 py-16 sm:py-24 md:grid-cols-[1fr_0.95fr] md:gap-12"
     >
       <motion.div {...motionProps}>
         <motion.p
@@ -84,27 +85,56 @@ export function Hero() {
         className="card justify-self-stretch p-6 sm:p-7"
       >
         <div className="flex items-center justify-between">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft font-display text-lg font-bold tracking-tight text-accent">
-            DJZ
+          <span className="flex h-12 items-center justify-center rounded-xl bg-accent-soft px-3.5 font-display text-lg font-bold tracking-tight text-accent">
+            DDJZ
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full bg-ok-soft px-3 py-1 font-mono text-[0.65rem] tracking-[0.1em] uppercase text-ok">
-            <span className="pulse-dot h-2 w-2 rounded-full bg-ok" aria-hidden="true" />
-            Disponible
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.65rem] font-medium tracking-[0.14em] text-ink-soft">
+            <svg
+              viewBox="0 0 12 8"
+              className="h-3 w-[18px] shrink-0 overflow-hidden rounded-[2px]"
+              aria-hidden="true"
+            >
+              <rect width="12" height="8" fill="#ffdd00" />
+              <rect y="4" width="12" height="2" fill="#034ea2" />
+              <rect y="6" width="12" height="2" fill="#ed1c24" />
+            </svg>
+            EC
           </span>
         </div>
 
-        <dl className="mt-6 space-y-4 font-mono text-sm">
-          <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
-            <dt className="text-ink-faint">Ubicación</dt>
+        <dl className="mt-6 space-y-4 font-mono text-[0.8rem]">
+          <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
+            <dt className="shrink-0 text-ink-faint">Ubicación</dt>
             <dd className="text-right text-ink">{profile.location}</dd>
           </div>
-          <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
-            <dt className="text-ink-faint">Teléfono</dt>
-            <dd className="text-right text-ink">{profile.phone}</dd>
+          <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
+            <dt className="shrink-0 text-ink-faint">Teléfono</dt>
+            <dd className="min-w-0 text-right">
+              <a
+                href={`https://wa.me/${waNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Escribir a ${profile.phone} por WhatsApp`}
+                className="group inline-flex items-center gap-1.5 text-ink transition-colors hover:text-accent"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-3.5 w-3.5 shrink-0 text-[#25d366]"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.29-.76.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.89-.8-1.49-1.77-1.66-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.56-.35z" />
+                  <path d="M12 2a10 10 0 00-8.53 15.26L2 22l4.87-1.44A10 10 0 1012 2zm0 18.15a8.14 8.14 0 01-4.15-1.14l-.3-.18-2.84.84.83-2.76-.19-.29A8.15 8.15 0 1112 20.15z" />
+                </svg>
+                <span className="underline decoration-transparent underline-offset-4 transition group-hover:decoration-accent">
+                  {profile.phone}
+                </span>
+              </a>
+            </dd>
           </div>
-          <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+          <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
             <dt className="shrink-0 text-ink-faint">Correo</dt>
-            <dd className="min-w-0 break-all text-right">
+            <dd className="min-w-0 break-words text-right">
               <a
                 href={`mailto:${profile.email}`}
                 className="text-accent underline decoration-transparent underline-offset-4 transition hover:decoration-accent"
@@ -113,9 +143,9 @@ export function Hero() {
               </a>
             </dd>
           </div>
-          <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+          <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
             <dt className="shrink-0 text-ink-faint">LinkedIn</dt>
-            <dd className="min-w-0 break-all text-right">
+            <dd className="min-w-0 break-words text-right">
               <a
                 href={profile.linkedinUrl}
                 target="_blank"
