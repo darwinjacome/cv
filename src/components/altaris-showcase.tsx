@@ -92,9 +92,6 @@ export function AltarisShowcase() {
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12 lg:p-10">
         {/* Info */}
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-ok-soft px-3 py-1 font-mono text-[0.62rem] font-medium uppercase tracking-[0.14em] text-ok">
-            Producto en venta
-          </span>
           <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Altaris
           </h3>
@@ -113,25 +110,6 @@ export function AltarisShowcase() {
           </ul>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="/altaris-trial.zip"
-              download="Altaris-Trial.zip"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 21h16" />
-              </svg>
-              Descargar prueba
-            </a>
             <a
               href={mailHref}
               className="inline-flex items-center rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
