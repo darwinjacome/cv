@@ -92,9 +92,9 @@ export function AltarisShowcase() {
       <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12 lg:p-10">
         {/* Info */}
         <div>
-          <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Altaris
-          </h3>
+          </h2>
           <p className="mt-3 max-w-md text-base leading-relaxed text-ink-soft sm:text-lg">
             Software de proyección para iglesias: versículos, alabanzas, medios y
             multipantalla en vivo, en una interfaz moderna y rápida.
@@ -110,6 +110,26 @@ export function AltarisShowcase() {
           </ul>
 
           <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="https://www.dropbox.com/scl/fi/gr7ezxxejbhhwqt6oaykp/Altaris-Setup.exe?rlkey=pzy2swbhe9lv2f4iw6gztbbdo&st=2jjl8ry5&dl=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-strong"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 21h16" />
+              </svg>
+              Descargar prueba
+            </a>
             <a
               href={mailHref}
               className="inline-flex items-center rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"

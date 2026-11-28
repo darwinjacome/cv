@@ -1,25 +1,5 @@
 import { Reveal } from "@/components/reveal";
-import { focusAreas, profile, type FocusIconKind } from "@/data/cv";
-
-const ACCENT_TERMS = ["12 años", ".NET y Angular", "IA generativa", "C-Level"];
-
-function Highlighted({ text }: { text: string }) {
-  const escaped = ACCENT_TERMS.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const parts = text.split(new RegExp(`(${escaped.join("|")})`, "g"));
-  return (
-    <>
-      {parts.map((part, i) =>
-        ACCENT_TERMS.includes(part) ? (
-          <span key={i} className="font-semibold text-accent">
-            {part}
-          </span>
-        ) : (
-          <span key={i}>{part}</span>
-        )
-      )}
-    </>
-  );
-}
+import { focusAreas, type FocusIconKind } from "@/data/cv";
 
 function FocusIcon({ kind }: { kind: FocusIconKind }) {
   const glyph = {
@@ -61,29 +41,12 @@ function FocusIcon({ kind }: { kind: FocusIconKind }) {
 }
 
 export function Profile() {
-  const splitAt = profile.summary.indexOf(". ");
-  const lead = splitAt >= 0 ? profile.summary.slice(0, splitAt + 1) : profile.summary;
-  const detail = splitAt >= 0 ? profile.summary.slice(splitAt + 2) : "";
-
   return (
     <>
-      <Reveal delay={80}>
-        <div className="mt-8 border-l-2 border-accent pl-6">
-          <p className="text-justify font-display text-2xl leading-snug text-ink sm:text-[1.65rem]">
-            <Highlighted text={lead} />
-          </p>
-          {detail && (
-            <p className="mt-5 text-justify text-lg leading-relaxed text-ink-soft">
-              <Highlighted text={detail} />
-            </p>
-          )}
-        </div>
-      </Reveal>
-
       <Reveal delay={140}>
-        <p className="mt-14 font-mono text-xs uppercase tracking-[0.16em] text-ink-faint">
+        <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-ink-faint">
           Áreas de enfoque
-        </p>
+        </h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {focusAreas.map((area) => (
             <div

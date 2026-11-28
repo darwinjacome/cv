@@ -2,11 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { getCompletedYears } from "@/lib/experience";
 
-export function CountUp({ value }: { value: string }) {
-  const match = value.match(/^(\d+)(.*)$/);
+export function CountUp({
+  value,
+  startDate,
+}: {
+  value?: string;
+  startDate?: string;
+}) {
+  const resolvedValue = startDate ? `${getCompletedYears(startDate)}+` : (value ?? "0");
+  const match = resolvedValue.match(/^(\d+)(.*)$/);
   const target = match ? parseInt(match[1], 10) : 0;
-  const suffix = match ? match[2] : value;
+  const suffix = match ? match[2] : resolvedValue;
 
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);

@@ -1,17 +1,59 @@
 export const profile = {
   name: "Darwin Jácome Z.",
-  role: "Full Stack Developer",
-  roleSecondary: "Tech Entrepreneur",
+  role: "Líder técnico",
+  roleSecondary: "Full Stack Developer",
   email: "dadajacome@hotmail.com",
   phone: "+593 979 053 373",
   linkedin: "linkedin.com/in/darwinjacome",
   linkedinUrl: "https://linkedin.com/in/darwinjacome",
   location: "Milagro, Guayas, Ecuador",
   tagline:
-    "Construyo y lidero sistemas de producción críticos en .NET y Angular — del código a la estrategia, hablando el idioma del negocio y del C-Level.",
+    "Lidero equipos y proyectos de desarrollo que sostienen la operación de la empresa. Conecto las necesidades del negocio con soluciones en .NET y Angular, desde los requerimientos hasta su puesta en producción, integrando IA generativa en el flujo de desarrollo.",
   summary:
-    "Ingeniero en Sistemas con más de 12 años construyendo el software que sostiene la operación de empresas industriales en Ecuador. Diseño arquitecturas en .NET y Angular, lidero equipos de desarrollo y llevo sistemas críticos de producción del requerimiento al despliegue. Cofundador de Seti Corp EC, con productos SaaS en el mercado, integro IA generativa en el flujo de desarrollo para entregar más rápido y traducir los objetivos del negocio y del C-Level en soluciones que funcionan.",
+    "Ingeniero en Sistemas con más de 12 años construyendo el software que sostiene la operación de empresas industriales en Ecuador. Diseño arquitecturas en .NET y Angular, lidero equipos de desarrollo y llevo sistemas críticos de producción desde el requerimiento hasta el despliegue. Cofundador de Seti Corp EC, con productos SaaS en el mercado, integro IA generativa en el flujo de desarrollo para entregar más rápido y traducir los objetivos del negocio y del C-Level en soluciones que funcionan.",
 };
+
+export const valueProposition = {
+  title: "Perfil profesional",
+  items: [
+    {
+      icon: "direction",
+      title: "Dirigir y fortalecer el desarrollo tecnológico:",
+      description:
+        "Coordinar proyectos, implementar mejoras funcionales integrales y atender requerimientos en los sistemas de producción y gestión empresarial, garantizando la continuidad y contribuyendo a la eficiencia operativa y a la toma de decisiones de la organización.",
+    },
+    {
+      icon: "projects",
+      title: "Liderar y coordinar proyectos de desarrollo:",
+      description:
+        "Supervisar los avances de los desarrolladores, revisar requerimientos funcionales y técnicos, validar soluciones, coordinar reuniones con las áreas involucradas y asegurar el cumplimiento de los requerimientos solicitados.",
+    },
+    {
+      icon: "continuity",
+      title: "Garantizar la continuidad operativa de los sistemas:",
+      description:
+        "Atender incidencias, corregir errores, gestionar usuarios, permisos y brindar soporte a las diferentes áreas para mantener la estabilidad de los procesos productivos y administrativos.",
+    },
+    {
+      icon: "deployments",
+      title: "Gestionar versiones y coordinar despliegues:",
+      description:
+        "Administrar repositorios, mantener actualizadas, organizar proyectos y coordinar publicaciones de cambios en ambientes de QA y producción, asegurando la correcta implementación de las sistemas.",
+    },
+    {
+      icon: "infrastructure",
+      title: "Impulsar la modernización de la infraestructura tecnológica:",
+      description:
+        "Participar en mejoras de arquitectura, configuración de ambientes, servicios, APIs, almacenamiento NAS y componentes en Azure, buscando mayor disponibilidad, rendimiento y escalabilidad.",
+    },
+    {
+      icon: "business",
+      title: "Visión de negocio",
+      description:
+        "Comunicación directa con el C-Level para convertir los objetivos del negocio en soluciones concretas.",
+    },
+  ],
+} as const;
 
 export type FocusIconKind = "leadership" | "systems" | "ai" | "business";
 
@@ -106,10 +148,22 @@ export const workProjects: Project[] = [
   },*/
 ];
 
+export const productionSystems = [
+  "EDOC",
+  "SPRO Web",
+  "SPROCAMARÓN",
+  "Módulo de Exportación",
+  "Sistema Mano de Obra",
+  "Portal QR",
+  "Integración Biométrica ZKTeco",
+  "SPRO Mobile",
+  "Digifact",
+  "Taxi Express",
+  "LocaList",
+];
+
 export const stats = [
-  { value: "12+", label: "años de experiencia" },
-  { value: "3", label: "productos SaaS activos" },
-  { value: "10+", label: "sistemas en producción" },
+  { value: String(productionSystems.length), label: "sistemas en producción" },
 ];
 
 export interface ExperienceItem {

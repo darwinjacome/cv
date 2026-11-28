@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Mono, Inter } from "next/font/google";
+import { CAREER_START_DATE, getCompletedYears } from "@/lib/experience";
 import "./globals.css";
 
 const grotesk = Space_Grotesk({
@@ -22,8 +23,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Darwin Jácome Zavala - Full Stack Developer",
-  description:
-    "Ingeniero en Sistemas con más de 12 años de experiencia en .NET, Angular y liderazgo técnico de sistemas de producción. Cofundador de Seti Corp EC.",
+  description: `Ingeniero en Sistemas con más de ${getCompletedYears(CAREER_START_DATE)} años de experiencia en .NET, Angular y liderazgo técnico de sistemas de producción. Cofundador de Seti Corp EC.`,
 };
 
 export default function RootLayout({

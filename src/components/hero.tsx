@@ -1,7 +1,9 @@
 "use client";
 
 import { motion, useReducedMotion, type Variants } from "motion/react";
+import { CountUp } from "@/components/count-up";
 import { profile } from "@/data/cv";
+import { CAREER_START_DATE } from "@/lib/experience";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -29,16 +31,9 @@ export function Hero() {
       className="grid grid-cols-1 scroll-mt-24 items-center gap-12 py-16 sm:py-24 md:grid-cols-[1fr_0.95fr] md:gap-12"
     >
       <motion.div {...motionProps}>
-        <motion.p
-          {...childProps}
-          className="font-mono text-[0.72rem] tracking-[0.24em] uppercase text-accent"
-        >
-          Full Stack Engineer · Ecuador
-        </motion.p>
-
         <motion.h1
           {...childProps}
-          className="mt-5 font-display text-[2.9rem] leading-[0.98] font-bold tracking-tight text-ink sm:text-6xl md:text-[4.6rem]"
+          className="font-display text-[2.9rem] leading-[0.98] font-bold tracking-tight text-ink sm:text-6xl md:text-[4.6rem]"
         >
           {profile.name}
         </motion.h1>
@@ -85,9 +80,14 @@ export function Hero() {
         className="card justify-self-stretch p-6 sm:p-7"
       >
         <div className="flex items-center justify-between">
-          <span className="flex h-12 items-center justify-center rounded-xl bg-accent-soft px-3.5 font-display text-lg font-bold tracking-tight text-accent">
-            DDJZ
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="font-display text-4xl font-bold tracking-tight text-accent sm:text-5xl">
+              <CountUp startDate={CAREER_START_DATE} />
+            </span>
+            <span className="font-mono text-[0.65rem] leading-relaxed tracking-[0.1em] text-ink-soft uppercase">
+              Años de<br />experiencia
+            </span>
+          </div>
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.65rem] font-medium tracking-[0.14em] text-ink-soft">
             <svg
               viewBox="0 0 12 8"
