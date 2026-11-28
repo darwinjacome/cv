@@ -117,6 +117,14 @@ body {
 }
 
 /* Skill pill — brand icon in color; gentle scale on hover */
+.skill-strip {
+  scrollbar-width: none;
+}
+
+.skill-strip::-webkit-scrollbar {
+  display: none;
+}
+
 .skill-pill svg {
   transition: transform 0.25s ease;
 }

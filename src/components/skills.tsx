@@ -1,8 +1,16 @@
 "use client";
 
-import type { ComponentType } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useId, useRef, useState, type ComponentType } from "react";
+import { useReducedMotion } from "motion/react";
 import { skillGroups } from "@/data/cv";
+import { StimulsoftOriginal } from "@/components/icons/stimulsoft";
+import { CrystalReportsOriginal } from "@/components/icons/crystal-reports";
+import { MicrosoftOriginal } from "@/components/icons/microsoft";
+import { DevExpressOriginal } from "@/components/icons/devexpress";
+import { SyncfusionOriginal } from "@/components/icons/syncfusion";
+import { TelerikOriginal } from "@/components/icons/telerik";
+import { PowerBiOriginal } from "@/components/icons/power-bi";
+import { SoapUiOriginal } from "@/components/icons/soapui";
 
 import CsharpOriginal from "devicons-react/lib/icons/CsharpOriginal";
 import DotnetcoreOriginal from "devicons-react/lib/icons/DotnetcoreOriginal";
@@ -28,6 +36,7 @@ import GithubOriginal from "devicons-react/lib/icons/GithubOriginal";
 import VisualstudioOriginal from "devicons-react/lib/icons/VisualstudioOriginal";
 import VscodeOriginal from "devicons-react/lib/icons/VscodeOriginal";
 import PostmanOriginal from "devicons-react/lib/icons/PostmanOriginal";
+import AndroidOriginal from "devicons-react/lib/icons/AndroidOriginal";
 
 type IconType = ComponentType<{ size?: number | string }>;
 
@@ -56,21 +65,22 @@ const brandIcons: Record<string, IconType> = {
   "Visual Studio 2026": VisualstudioOriginal,
   "VS Code": VscodeOriginal,
   Postman: PostmanOriginal,
+  "Stimulsoft Reports": StimulsoftOriginal,
+  "Crystal Reports": CrystalReportsOriginal,
+  "Report Viewer": MicrosoftOriginal,
+  DevExpress: DevExpressOriginal,
+  Syncfusion: SyncfusionOriginal,
+  Telerik: TelerikOriginal,
+  "Power BI": PowerBiOriginal,
+  Android: AndroidOriginal,
+  SoapUI: SoapUiOriginal,
 };
 
 // Themed monochrome glyphs for skills without a brand icon.
 type Glyph = "ui" | "ai" | "chart" | "report" | "api" | "code";
 
 const fallbackKind: Record<string, Glyph> = {
-  DevExpress: "ui",
-  Syncfusion: "ui",
-  Telerik: "ui",
   "Integración de LLMs en flujos de desarrollo": "ai",
-  "Power BI": "chart",
-  "Stimulsoft Reports": "report",
-  "Crystal Reports": "report",
-  "Report Viewer": "report",
-  SoapUI: "api",
 };
 
 function FallbackIcon({ kind }: { kind: Glyph }) {
@@ -134,50 +144,255 @@ function FallbackIcon({ kind }: { kind: Glyph }) {
   }
 }
 
+const shortLabels: Record<string, string> = {
+  ".NET Core / ASP.NET (MVC, Web API, Web Forms)": ".NET Core / ASP.NET",
+  "Git (branching strategy, workflows)": "Git",
+  "Integración de LLMs en flujos de desarrollo": "IA generativa / LLMs",
+};
+
 function SkillPill({ label }: { label: string }) {
   const Brand = brandIcons[label];
   const kind = fallbackKind[label] ?? "code";
 
   return (
-    <span className="skill-pill inline-flex items-center gap-2 rounded-2xl border border-line bg-surface px-3 py-1.5 font-mono text-xs text-ink-soft transition-colors hover:border-accent hover:text-ink">
+    <span
+      title={label}
+      aria-label={label}
+      className="skill-pill inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-3 py-1.5 text-[0.8125rem] font-medium text-ink-soft transition-colors hover:border-accent hover:text-ink"
+    >
       <span
+        aria-hidden="true"
         className={`flex h-[22px] w-[22px] shrink-0 items-center justify-center ${
           Brand ? "" : "text-accent"
         }`}
       >
         {Brand ? <Brand size={22} /> : <FallbackIcon kind={kind} />}
       </span>
-      <span>{label}</span>
+      <span>{shortLabels[label] ?? label}</span>
     </span>
   );
 }
 
 export function Skills() {
   const reduce = useReducedMotion();
+  const carouselId = useId();
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeIndexRef = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const isAutoplayActive = isPlaying && !isHovered && !hasFocus;
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const updateActiveIndex = () => {
+      if (!viewport.clientWidth) return;
+      const index = Math.max(
+        0,
+        Math.min(skillGroups.length - 1, Math.round(viewport.scrollLeft / viewport.clientWidth))
+      );
+      activeIndexRef.current = index;
+      setActiveIndex(index);
+    };
+
+    const observer = new ResizeObserver(() => {
+      viewport.scrollTo({
+        left: activeIndexRef.current * viewport.clientWidth,
+        behavior: "instant",
+      });
+    });
+    observer.observe(viewport);
+    viewport.addEventListener("scroll", updateActiveIndex, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      viewport.removeEventListener("scroll", updateActiveIndex);
+    };
+  }, []);
+
+  const goToGroup = useCallback((index: number) => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const target = Math.max(0, Math.min(skillGroups.length - 1, index));
+    viewport.scrollTo({
+      left: target * viewport.clientWidth,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [reduce]);
+
+  useEffect(() => {
+    if (!isAutoplayActive || skillGroups.length < 2) return;
+
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      goToGroup((activeIndexRef.current + 1) % skillGroups.length);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [activeIndex, goToGroup, isAutoplayActive]);
+
+  useEffect(() => {
+    const tabList = tabListRef.current;
+    const tab = tabRefs.current[activeIndex];
+    if (!tabList || !tab || tabList.scrollWidth <= tabList.clientWidth) return;
+
+    tabList.scrollTo({
+      left: tab.offsetLeft - (tabList.clientWidth - tab.offsetWidth) / 2,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [activeIndex, reduce]);
 
   return (
-    <div className="grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2">
-      {skillGroups.map((group, i) => (
-        <motion.div
-          key={group.label}
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.45, delay: Math.min(i * 0.05, 0.3), ease: [0.22, 1, 0.36, 1] }}
-          className="border-t border-line pt-5"
-        >
-          <h3 className="font-mono text-xs tracking-[0.12em] uppercase text-ink">
+    <div
+      role="region"
+      aria-roledescription="carrusel"
+      aria-label="Grupos de tecnologías y habilidades"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setIsHovered(true);
+      }}
+      onPointerLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setHasFocus(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+      }}
+      className="overflow-hidden rounded-2xl border border-line bg-surface/80"
+    >
+      <div
+        ref={tabListRef}
+        role="tablist"
+        aria-label="Grupos de tecnologías"
+        className="skill-strip relative flex gap-2 overflow-x-auto overscroll-x-contain border-b border-line px-5 py-3 sm:flex-wrap sm:px-8"
+      >
+        {skillGroups.map((group, index) => (
+          <button
+            key={group.label}
+            ref={(tab) => { tabRefs.current[index] = tab; }}
+            id={`${carouselId}-tab-${index}`}
+            type="button"
+            role="tab"
+            aria-selected={index === activeIndex}
+            aria-controls={`${carouselId}-panel-${index}`}
+            tabIndex={index === activeIndex ? 0 : -1}
+            onClick={() => goToGroup(index)}
+            onKeyDown={(event) => {
+              const targets: Record<string, number> = {
+                ArrowLeft: (index - 1 + skillGroups.length) % skillGroups.length,
+                ArrowRight: (index + 1) % skillGroups.length,
+                Home: 0,
+                End: skillGroups.length - 1,
+              };
+              if (event.key in targets) {
+                event.preventDefault();
+                const target = targets[event.key];
+                tabRefs.current[target]?.focus({ preventScroll: true });
+                goToGroup(target);
+              }
+            }}
+            className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              index === activeIndex
+                ? "bg-accent text-accent-ink"
+                : "text-ink-soft hover:bg-accent-soft hover:text-accent"
+            }`}
+          >
             {group.label}
-          </h3>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <li key={item}>
-                <SkillPill label={item} />
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-      ))}
+          </button>
+        ))}
+      </div>
+
+      <div
+        ref={viewportRef}
+        id={carouselId}
+        onKeyDown={(event) => {
+          const targets: Record<string, number> = {
+            ArrowLeft: activeIndex - 1,
+            ArrowRight: activeIndex + 1,
+            Home: 0,
+            End: skillGroups.length - 1,
+          };
+          if (event.key in targets) {
+            event.preventDefault();
+            goToGroup(targets[event.key]);
+          }
+        }}
+        className="skill-strip flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain focus-visible:-outline-offset-4"
+      >
+        {skillGroups.map((group, index) => (
+          <div
+            key={group.label}
+            id={`${carouselId}-panel-${index}`}
+            role="tabpanel"
+            aria-labelledby={`${carouselId}-tab-${index}`}
+            aria-hidden={index !== activeIndex}
+            tabIndex={index === activeIndex ? 0 : -1}
+            className="w-full min-w-0 shrink-0 snap-start snap-always p-5 focus-visible:-outline-offset-4 sm:p-8"
+          >
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
+                {group.label}
+              </h3>
+              <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-xs text-accent">
+                {group.items.length} {group.items.length === 1 ? "tecnología" : "tecnologías"}
+              </span>
+            </div>
+            <ul role="list" className="flex flex-wrap gap-2.5">
+              {group.items.map((label) => (
+                <li key={label} className="max-w-full">
+                  <SkillPill label={label} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-line px-5 py-3 sm:px-8">
+        <p aria-live={isAutoplayActive ? "off" : "polite"} aria-atomic="true" className="text-xs text-ink-soft">
+          <span className="font-mono text-ink">{activeIndex + 1} / {skillGroups.length}</span>
+          <span className="sr-only">: {skillGroups[activeIndex].label}</span>
+        </p>
+
+        <div role="group" aria-label="Cambiar de grupo" className="flex gap-2">
+          <button
+            type="button"
+            title={isPlaying ? "Pausar reproducción automática" : "Activar reproducción automática"}
+            aria-label={isPlaying ? "Pausar reproducción automática" : "Activar reproducción automática"}
+            aria-controls={carouselId}
+            onClick={() => setIsPlaying((playing) => !playing)}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-colors hover:border-accent hover:text-accent"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+              {isPlaying ? (
+                <>
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </>
+              ) : (
+                <path d="m8 5 11 7-11 7z" />
+              )}
+            </svg>
+          </button>
+          {([-1, 1] as const).map((direction) => (
+            <button
+              key={direction}
+              type="button"
+              aria-label={direction === -1 ? "Grupo anterior" : "Grupo siguiente"}
+              aria-controls={carouselId}
+              disabled={direction === -1 ? activeIndex === 0 : activeIndex === skillGroups.length - 1}
+              onClick={() => goToGroup(activeIndex + direction)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-ink-soft transition-colors hover:border-accent hover:text-accent disabled:cursor-default disabled:opacity-30 disabled:hover:border-line disabled:hover:text-ink-soft"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                <path d={direction === -1 ? "m14 7-5 5 5 5" : "m10 7 5 5-5 5"} />
+              </svg>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

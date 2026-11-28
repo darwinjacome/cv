@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { CountUp } from "@/components/count-up";
-import { profile } from "@/data/cv";
+import { education, profile } from "@/data/cv";
 import { CAREER_START_DATE } from "@/lib/experience";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -157,6 +157,28 @@ export function Hero() {
             </dd>
           </div>
         </dl>
+
+        <div id="formacion" className="mt-5 flex scroll-mt-24 items-start gap-3 border-t border-line pt-5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+              <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+              <path d="M6 11v6c3.5 2.7 8.5 2.7 12 0v-6M22 9v7" />
+            </svg>
+          </span>
+          <div className="min-w-0">
+            <h2 className="font-display text-sm font-semibold leading-snug text-ink">
+              {education.degree}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+              {education.institution}
+            </p>
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.65rem] text-ink-faint">
+              <span>{education.period}</span>
+              <span aria-hidden="true">·</span>
+              <span>{education.location}</span>
+            </p>
+          </div>
+        </div>
       </motion.div>
     </section>
   );

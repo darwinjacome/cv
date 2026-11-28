@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, IBM_Plex_Mono, Inter } from "next/font/google";
-import { CAREER_START_DATE, getCompletedYears } from "@/lib/experience";
+import { profile } from "@/data/cv";
+import { site, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const grotesk = Space_Grotesk({
@@ -22,8 +23,24 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Darwin Jácome Zavala - Full Stack Developer",
-  description: `Ingeniero en Sistemas con más de ${getCompletedYears(CAREER_START_DATE)} años de experiencia en .NET, Angular y liderazgo técnico de sistemas de producción. Cofundador de Seti Corp EC.`,
+  metadataBase: siteUrl,
+  title: site.title,
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: profile.linkedinUrl }],
+  creator: site.name,
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { ExperienceItem } from "@/data/cv";
 
@@ -39,6 +40,11 @@ const COMPANY_COLORS: Record<string, string> = {
   "GuruSoft S.A.": "#d97706", // ámbar
 };
 
+const COMPANY_LOGOS: Record<string, { src: string; width: number; height: number }> = {
+  "GuruSoft S.A.": { src: "/gurusoft.png", width: 500, height: 159 },
+  "EXPALSA S.A.": { src: "/expalsa.svg", width: 175, height: 45 },
+};
+
 function companyColor(company: string): string {
   return COMPANY_COLORS[company] ?? "#2b49e0";
 }
@@ -52,9 +58,10 @@ export function ExperienceRow({
 }) {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
-  const hasDetail = Boolean(item.intro || item.projects || item.outro);
+  const hasDetail = Boolean(item.intro?.length || item.projects?.length || item.outro);
   const duration = durationLabel(item.period);
   const color = companyColor(item.company);
+  const logo = COMPANY_LOGOS[item.company];
 
   return (
     <article className="flex gap-4 sm:gap-5">
@@ -82,8 +89,19 @@ export function ExperienceRow({
           className={`flex w-full flex-col gap-1.5 text-left ${hasDetail ? "cursor-pointer" : "cursor-default"}`}
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
-              {item.company}
+            <h3 className="flex flex-wrap items-center gap-3 font-display text-xl font-semibold text-ink sm:text-2xl">
+              {logo ? (
+                <Image
+                  src={logo.src}
+                  alt={item.company}
+                  width={logo.width}
+                  height={logo.height}
+                  sizes="(min-width: 640px) 128px, 112px"
+                  className="h-auto w-28 shrink-0 object-contain sm:w-32"
+                />
+              ) : (
+                <span>{item.company}</span>
+              )}
             </h3>
             <span
               className="font-mono text-xs tracking-[0.06em] text-ink-faint"
@@ -140,7 +158,7 @@ export function ExperienceRow({
               className="overflow-hidden"
             >
               <div className="pt-5">
-                {item.intro && (
+                {item.intro && item.intro.length > 0 && (
                   <ul className="space-y-2">
                     {item.intro.map((line) => (
                       <li
@@ -154,7 +172,7 @@ export function ExperienceRow({
                   </ul>
                 )}
 
-                {item.projects && (
+                {item.projects && item.projects.length > 0 && (
                   <dl className="mt-5 grid gap-x-6 gap-y-4 rounded-xl bg-surface-2 p-5 sm:grid-cols-2">
                     {item.projects.map((project) => (
                       <div key={project.name}>

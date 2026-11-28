@@ -48,7 +48,7 @@ export const valueProposition = {
     },
     {
       icon: "business",
-      title: "Visión de negocio",
+      title: "Visión de negocio:",
       description:
         "Comunicación directa con el C-Level para convertir los objetivos del negocio en soluciones concretas.",
     },
@@ -94,30 +94,7 @@ export type Project = {
   contextUrl?: string;
 };
 
-export const personalProjects: Project[] = [
-  /*{
-    name: "Digifact",
-    tag: "DLL",
-    context: "Seti Corp EC",
-    status: "Vendida",
-    desc: "Proceso de firma electrónica conforme a la normativa del SRI Ecuador.",
-    icons: ["java"],
-  },
-  {
-    name: "Taxi Express",
-    tag: "Marketplace",
-    context: "Seti Corp EC",
-    desc: "Plataforma de movilidad para taxis legalizados, modelo marketplace.",
-    icons: ["android"],
-  },
-  {
-    name: "LocaList",
-    tag: "Geolocalización",
-    context: "Seti Corp EC",
-    desc: "Plataforma de descubrimiento de negocios y productos locales con geolocalización.",
-    icons: ["android"],
-  },*/
-];
+export const personalProjects: Project[] = [];
 
 export const workProjects: Project[] = [
   {
@@ -133,19 +110,7 @@ export const workProjects: Project[] = [
     context: "EXPALSA",
     contextUrl: "https://expalsa.com/",
     desc: "Sistema de liquidación de camarón: registro de información en línea, automatización de cuadre de libras y la generación de pdf en línea en base a los datos ingresados.",
-  }/*,
-  {
-    name: "Portal QR",
-    tag: "Trazabilidad",
-    context: "EXPALSA",
-    desc: "Trazabilidad de producto en tiempo real mediante código QR en etiquetas de exportación.",
-  },
-  {
-    name: "Módulo de Exportación",
-    tag: "Angular + Web API",
-    context: "EXPALSA",
-    desc: "Gestión integral de contenedores desde reserva hasta despacho, con certificados y guías electrónicas.",
-  },*/
+  }
 ];
 
 export const productionSystems = [
@@ -172,6 +137,7 @@ export interface ExperienceItem {
   period: string;
   location: string;
   current: boolean;
+  hidden?: boolean;
   parallel?: boolean;
   highlight: string;
   intro?: string[];
@@ -187,7 +153,7 @@ export const experience: ExperienceItem[] = [
     location: "Durán, Ecuador",
     current: true,
     highlight:
-      "Enlace técnico-ejecutivo con C-Level, liderando arquitectura y equipo de desarrollo en sistemas de producción críticos.",
+      "Enlace técnico-ejecutivo con C-Level, liderando análisis, diseño y equipo de desarrollo en sistemas de producción críticos 24/7.",
     intro: [
       "Enlace técnico-ejecutivo con C-Level para traducir necesidades de negocio en soluciones tecnológicas alineadas con la estrategia organizacional.",
       "Diseño de arquitectura de sistemas de producción de alta criticidad para empresa líder en exportación de alimentos.",
@@ -203,44 +169,18 @@ export const experience: ExperienceItem[] = [
     location: "Durán, Ecuador",
     current: false,
     highlight:
-      "Lideró 7 sistemas de producción end-to-end, desde liquidación de camarón hasta trazabilidad QR de exportación.",
+      "Creación de nuevo sistema y nuevos módulos para digitalización y evitar el uso de blocks para llenando manual de información.",
     intro: [
-      "Liderazgo técnico end-to-end: levantamiento de requerimientos, diseño, desarrollo, QA e implementación.",
-      "Gestión de equipos multidisciplinarios asegurando cumplimiento de plazos y presupuestos.",
+      "Creación desde cero del sistema web de producción, para registro de liquidación de libras de los lotes procesados, realizando cuadre envío-recepción y eliminación del registro en papel.",
+      "Creación del módulo de Control de Saldos para controlar la producción según los pedidos del cliente.",
+      "Creación desde cero del sistema para solicitar y despachar personal de planta que es prestado de un área a otra",
+      "Creación del módulo de Embarques para registro de bookings (espacios) y así controlar los containers desde su arribo hasta que son despachados a puerto, asociando facturas, ordenes de producción, carga y documentación requerida por Exportaciones."
     ],
-    projects: [
-      /*{
-        name: "SPro Web",
-        desc: "Sistema de liquidación de camarón (ASP.NET C#). Automatizó cálculos y generación de reportes de producción.",
-      },
-      {
-        name: "SPROCAMARÓN",
-        desc: "Control en tiempo real de saldos de órdenes de producción con sincronización por mensajería (RabbitMQ).",
-      },
-      {
-        name: "Módulo de Exportación",
-        desc: "(Angular + Web API) Gestión integral de contenedores desde reserva hasta despacho, con certificados y guías de remisión electrónicas.",
-      },
-      {
-        name: "Sistema Mano de Obra",
-        desc: "Gestión de préstamos de personal entre centros de costo con flujo de aprobaciones por niveles.",
-      },
-      {
-        name: "Portal QR",
-        desc: "Trazabilidad de producto accesible en tiempo real mediante código QR en etiquetas de exportación.",
-      },
-      {
-        name: "Integración Biométrica ZKTeco",
-        desc: "Automatización de descarga de marcaciones para control de asistencia en planta.",
-      },
-      {
-        name: "SPRO Mobile",
-        desc: "Módulo de seguridad para dispositivos handheld con trazabilidad mejorada de operaciones en planta.",
-      },*/
-    ],
+    projects: [],
   },
   {
     company: "Seti Corp EC",
+    hidden: true,
     role: "Co-Fundador & Tech Lead",
     period: "Jun 2019 - Actualidad",
     location: "Ecuador",
@@ -249,39 +189,36 @@ export const experience: ExperienceItem[] = [
     highlight:
       "Cofundó y lidera la arquitectura técnica de 3 productos SaaS activos en el mercado ecuatoriano.",
     intro: ["Startup tecnológica con 3 productos activos en el mercado ecuatoriano:"],
-    projects: [
-      /*{
-        name: "Digifact",
-        desc: "Sistema integral de facturación electrónica conforme a la normativa del SRI Ecuador.",
-      },
-      {
-        name: "Taxi Express",
-        desc: "Plataforma de movilidad para taxis legalizados, modelo marketplace similar a Uber.",
-      },
-      {
-        name: "LocaList",
-        desc: "Plataforma de descubrimiento de negocios y productos locales con geolocalización.",
-      },*/
-    ],
+    projects: [],
     outro:
       "Responsable de arquitectura técnica, gestión de producto, equipo de desarrollo y estrategia go-to-market.",
   },
   {
     company: "GuruSoft S.A.",
-    role: "Líder de Proyectos · Ingeniero de Proyectos",
-    period: "Sep 2013 - Ene 2017",
+    role: "Líder de Proyectos",
+    period: "Enero 2015 - Ene 2017",
     location: "Guayaquil, Ecuador",
     current: false,
     highlight:
-      "Desarrolló el core del sistema e-doc y lideró su implementación de facturación electrónica para bancos y grandes retailers ecuatorianos.",
+      "Liderar implementación y personalización del sistema e-doc para bancos y grandes retailers.",
     intro: [
-      "Desarrollo del core del sistema e-doc (facturación electrónica), base del producto principal de la empresa.",
-      "Integración bidireccional con ERPs de clientes mediante archivos planos, Web Services y Windows Services.",
-      "Implementación y personalización del sistema e-doc para: Banco Machala, Banco Amazonas, Dole, Almacenes Juan Eljuri, EasyNet, Aprofe.",
-      "Optimización del procesamiento masivo de documentos electrónicos mediante multithreading en C#.",
-      "Levantamiento de requerimientos en campo (visitas a instituciones financieras) y diseño de soluciones a medida.",
+      "Instalación y personalización del sistema e-doc para: Banco Machala, Banco Amazonas, Dole y Aprofe.",
+      "Creación de componentes para integración bidireccional con ERPs de clientes mediante archivos planos, Web Services y Windows Services.",
       "Capacitación técnica y onboarding de nuevos desarrolladores del equipo.",
-      "Trabajo en equipos multidisciplinarios para asegurar la estabilidad del sistema.",
+    ],
+  },
+  {
+    company: "GuruSoft S.A.",
+    role: "Ingeniero de Proyectos",
+    period: "Sep 2013 - Dic 2014",
+    location: "Guayaquil, Ecuador",
+    current: false,
+    highlight:
+      "Desarrollo del core del sistema e-doc e instalación del sistema en los clientes.",
+    intro: [
+      "Desarrollo del core del sistema e-doc (facturación electrónica), base del producto estrella de la empresa.",
+      "Optimización del procesamiento masivo de documentos electrónicos mediante multithreading en C#.",
+      "Instalación del sistema en Almacenes Juan ElJuri, EasyNet."
     ],
   },
 ];
@@ -293,7 +230,11 @@ export const skillGroups = [
   },
   {
     label: "Frontend",
-    items: ["Angular", "TypeScript", "JavaScript", "HTML5", "CSS", "Bootstrap", "DevExpress", "Syncfusion", "Telerik"],
+    items: ["Angular", "TypeScript", "JavaScript", "HTML5", "CSS", "Bootstrap"],
+  },
+  {
+    label: "Componentes UI",
+    items: ["DevExpress", "Syncfusion", "Telerik"],
   },
   {
     label: "Bases de datos",
@@ -314,6 +255,10 @@ export const skillGroups = [
   {
     label: "Herramientas",
     items: ["Visual Studio 2026", "VS Code", "Postman", "SoapUI"],
+  },
+  {
+    label: "Desarrollo móvil",
+    items: ["Android"],
   },
 ];
 
