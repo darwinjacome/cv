@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { ExperienceIconKind, ExperienceItem } from "@/data/cv";
 
 function ExperienceIcon({ kind }: { kind: ExperienceIconKind }) {

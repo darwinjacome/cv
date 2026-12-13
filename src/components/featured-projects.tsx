@@ -1,7 +1,8 @@
 "use client";
 
 import type { ComponentType } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { Project } from "@/data/cv";
 
 import CsharpOriginal from "devicons-react/lib/icons/CsharpOriginal";

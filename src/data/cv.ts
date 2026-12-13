@@ -301,32 +301,32 @@ export const experience: ExperienceItem[] = [
 
 export const skillGroups = [
   {
+    label: "Herramientas",
+    items: ["Visual Studio 2026", "VS Code", "Git (branching strategy, workflows)", "Android Studio", "NetBeans", "Eclipse", "Postman", "SoapUI", "GitHub Copilot", "Claude", "Codex", "Cursor"],
+  },
+  {
     label: "Frontend",
-    items: ["Angular", "TypeScript", "Android", "JavaScript", "HTML5", "CSS", "Bootstrap", "ASP.NET MVC"],
+    items: ["Angular", "ASP.NET MVC", "TypeScript", "Android", "JavaScript", "HTML5", "CSS", "Bootstrap"],
   },
   {
     label: "Backend",
-    items: ["C#", ".NET Core", "VB.NET", "Java", "PHP"],
+    items: ["C#", ".NET Core", "SignalR", "VB.NET", "PHP", "Java"],
   },
   {
     label: "Bases de datos",
     items: ["SQL Server", "MySQL", "Oracle", "PostgreSQL", "ADO.NET", "Entity Framework"],
   },
   {
-    label: "Herramientas",
-    items: ["Visual Studio 2026", "VS Code", "Postman", "SoapUI", "GitHub Copilot", "Integración de LLMs en flujos de desarrollo", "Git (branching strategy, workflows)"],
-  },
-  {
     label: "Cloud",
-    items: ["Microsoft Azure", "RabbitMQ"],
+    items: ["Microsoft Azure", "AWS", "RabbitMQ"],
   },
   {
     label: "Componentes UI",
-    items: ["DevExpress", "Syncfusion", "Telerik", "Infragistics"],
+    items: ["Infragistics", "Telerik", "Syncfusion", "DevExpress"],
   },
   {
     label: "Reportes",
-    items: ["Stimulsoft Reports", "Crystal Reports", "Report Viewer", "Power BI"],
+    items: ["Crystal Reports", "Stimulsoft Reports", "Power BI"],
   },
 ];
 
@@ -337,9 +337,25 @@ export const education = {
   location: "Milagro, Ecuador",
   courses: [
     {
+      title: "Desarrollo de Aplicaciones ASP.Net MV5",
+      institution: "SIPECOM",
+      logo: "/sipecom.png",
+      period: "Febrero – Marzo de 2018",
+    },
+    {
+      title: "AWS Cloud Technical Essentials",
+      institution: "edX",
+      logo: "/edx.png",
+      period: "Junio – Julio de 2022",
+    },
+    {
       title: "Curso Apps de Inteligencia Artificial con C# y Azure",
       institution: "Código Facilito",
+      logo: "/codigo-facilito.png",
       date: "2026-02-07",
     },
   ],
 };
+
+export type Education = typeof education;
+export type Course = Education["courses"][number];

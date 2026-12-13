@@ -12,6 +12,7 @@ import { TelerikOriginal } from "@/components/icons/telerik";
 import { InfragisticsOriginal } from "@/components/icons/infragistics";
 import { PowerBiOriginal } from "@/components/icons/power-bi";
 import { SoapUiOriginal } from "@/components/icons/soapui";
+import { ClaudeOriginal, CodexOriginal, CursorOriginal } from "@/components/icons/ai-tools";
 
 import CsharpOriginal from "devicons-react/lib/icons/CsharpOriginal";
 import DotnetcoreOriginal from "devicons-react/lib/icons/DotnetcoreOriginal";
@@ -31,6 +32,7 @@ import OracleOriginal from "devicons-react/lib/icons/OracleOriginal";
 import PostgresqlOriginal from "devicons-react/lib/icons/PostgresqlOriginal";
 import EntityframeworkcoreOriginal from "devicons-react/lib/icons/EntityframeworkcoreOriginal";
 import AzureOriginal from "devicons-react/lib/icons/AzureOriginal";
+import AmazonwebservicesOriginalWordmark from "devicons-react/lib/icons/AmazonwebservicesOriginalWordmark";
 import GitOriginal from "devicons-react/lib/icons/GitOriginal";
 import RabbitmqOriginal from "devicons-react/lib/icons/RabbitmqOriginal";
 import GithubOriginal from "devicons-react/lib/icons/GithubOriginal";
@@ -38,12 +40,16 @@ import VisualstudioOriginal from "devicons-react/lib/icons/VisualstudioOriginal"
 import VscodeOriginal from "devicons-react/lib/icons/VscodeOriginal";
 import PostmanOriginal from "devicons-react/lib/icons/PostmanOriginal";
 import AndroidOriginal from "devicons-react/lib/icons/AndroidOriginal";
+import AndroidstudioOriginal from "devicons-react/lib/icons/AndroidstudioOriginal";
+import NetbeansOriginal from "devicons-react/lib/icons/NetbeansOriginal";
+import EclipseOriginal from "devicons-react/lib/icons/EclipseOriginal";
 
 type IconType = ComponentType<{ size?: number | string }>;
 
 const brandIcons: Record<string, IconType> = {
   "C#": CsharpOriginal,
   ".NET Core": DotnetcoreOriginal,
+  SignalR: DotNetOriginal,
   "ASP.NET MVC": DotNetOriginal,
   "VB.NET": VisualbasicOriginal,
   Java: JavaOriginal,
@@ -61,11 +67,15 @@ const brandIcons: Record<string, IconType> = {
   "ADO.NET": DotNetOriginal,
   "Entity Framework": EntityframeworkcoreOriginal,
   "Microsoft Azure": AzureOriginal,
+  AWS: AmazonwebservicesOriginalWordmark,
   "Git (branching strategy, workflows)": GitOriginal,
   RabbitMQ: RabbitmqOriginal,
   "GitHub Copilot": GithubOriginal,
   "Visual Studio 2026": VisualstudioOriginal,
   "VS Code": VscodeOriginal,
+  "Android Studio": AndroidstudioOriginal,
+  NetBeans: NetbeansOriginal,
+  Eclipse: EclipseOriginal,
   Postman: PostmanOriginal,
   "Stimulsoft Reports": StimulsoftOriginal,
   "Crystal Reports": CrystalReportsOriginal,
@@ -77,14 +87,15 @@ const brandIcons: Record<string, IconType> = {
   "Power BI": PowerBiOriginal,
   Android: AndroidOriginal,
   SoapUI: SoapUiOriginal,
+  Claude: ClaudeOriginal,
+  Codex: CodexOriginal,
+  Cursor: CursorOriginal,
 };
 
 // Themed monochrome glyphs for skills without a brand icon.
 type Glyph = "ui" | "ai" | "chart" | "report" | "api" | "code";
 
-const fallbackKind: Record<string, Glyph> = {
-  "Integración de LLMs en flujos de desarrollo": "ai",
-};
+const fallbackKind: Record<string, Glyph> = {};
 
 function FallbackIcon({ kind }: { kind: Glyph }) {
   const common = {
@@ -149,7 +160,6 @@ function FallbackIcon({ kind }: { kind: Glyph }) {
 
 const shortLabels: Record<string, string> = {
   "Git (branching strategy, workflows)": "Git",
-  "Integración de LLMs en flujos de desarrollo": "IA generativa / LLMs",
 };
 
 function SkillPill({ label }: { label: string }) {
@@ -233,7 +243,7 @@ export function Skills() {
     const timer = window.setInterval(() => {
       if (document.hidden) return;
       goToGroup((activeIndexRef.current + 1) % skillGroups.length);
-    }, 4000);
+    }, 6000);
 
     return () => window.clearInterval(timer);
   }, [activeIndex, goToGroup, isAutoplayActive]);

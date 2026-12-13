@@ -32,7 +32,7 @@ export default function SoftwarePage() {
         <Link href="/" className="text-sm text-ink-soft transition-colors hover:text-accent">
           <span aria-hidden="true">← </span>Volver al perfil
         </Link>
-        <h1 className="sr-only">Software</h1>
+        <h1 className="sr-only">Mis aplicaciones</h1>
         <div className="mt-8 sm:mt-10">
           <AltarisShowcase />
         </div>

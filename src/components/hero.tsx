@@ -1,9 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import Image from "next/image";
+import { motion, type Variants } from "motion/react";
 import { CountUp } from "@/components/count-up";
-import { education, profile } from "@/data/cv";
+import { CourseCarousel } from "@/components/course-carousel";
+import { profile, type Education } from "@/data/cv";
 import { CAREER_START_DATE } from "@/lib/experience";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -17,18 +20,20 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
 };
 
-export function Hero() {
+export function Hero({ education }: { education: Education }) {
   const reduce = useReducedMotion();
   const waNumber = profile.phone.replace(/\D/g, "");
   const motionProps = reduce
     ? {}
     : { variants: container, initial: "hidden" as const, animate: "show" as const };
-  const childProps = reduce ? {} : { variants: item };
+  const childProps = reduce
+    ? { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
+    : { variants: item };
 
   return (
     <section
       id="inicio"
-      className="grid grid-cols-1 scroll-mt-24 items-center gap-12 py-16 sm:py-24 md:grid-cols-[1fr_0.95fr] md:gap-12"
+      className="grid grid-cols-1 scroll-mt-24 items-center gap-12 pt-8 pb-16 sm:pt-10 sm:pb-24 md:grid-cols-[1fr_0.95fr] md:gap-12"
     >
       <motion.div {...motionProps}>
         <motion.h1
@@ -76,8 +81,8 @@ export function Hero() {
       <motion.div
         initial={reduce ? false : { opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.35, ease }}
-        className="card justify-self-stretch p-6 sm:p-7"
+        transition={reduce ? { duration: 0 } : { duration: 0.6, delay: 0.35, ease }}
+        className="card min-w-0 justify-self-stretch p-6 sm:p-7"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -103,10 +108,6 @@ export function Hero() {
         </div>
 
         <dl className="mt-6 space-y-4 font-mono text-[0.8rem]">
-          <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
-            <dt className="shrink-0 text-ink-faint">Ubicación</dt>
-            <dd className="text-right text-ink">{profile.location}</dd>
-          </div>
           <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
             <dt className="shrink-0 text-ink-faint">Teléfono</dt>
             <dd className="min-w-0 text-right">
@@ -145,47 +146,30 @@ export function Hero() {
           </div>
         </dl>
 
-        <div id="formacion" className="mt-5 flex scroll-mt-24 items-start gap-3 border-t border-line pt-5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-              <path d="m2 9 10-5 10 5-10 5L2 9Z" />
-              <path d="M6 11v6c3.5 2.7 8.5 2.7 12 0v-6M22 9v7" />
-            </svg>
-          </span>
-          <div className="min-w-0">
-            <h2 className="font-display text-sm font-semibold leading-snug text-ink">
-              Formación
-            </h2>
-            <p className="mt-1 text-sm font-medium leading-snug text-ink">{education.degree}</p>
-            <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-              {education.institution}
-            </p>
-            <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.65rem] text-ink-faint">
-              <span>{education.period}</span>
-              <span aria-hidden="true">·</span>
-              <span>{education.location}</span>
-            </p>
+        <section id="formacion" aria-labelledby="formacion-heading" className="mt-6 scroll-mt-24 border-t border-line pt-5">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white">
+              <Image src="/unemi.png" alt="UNEMI" width={40} height={40} className="h-10 w-10 object-contain" />
+            </span>
+            <h2 id="formacion-heading" className="font-display text-sm font-semibold tracking-tight text-ink">Formación académica</h2>
           </div>
-        </div>
-        <ul role="list" className="mt-5 space-y-5 border-t border-line pt-5">
-          {education.courses.map((course) => (
-            <li key={course.title} className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-                  <path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15" />
+          <div className="mt-3 rounded-xl border border-line bg-surface-2/45 p-4">
+            <p className="font-display text-[0.95rem] font-semibold leading-snug tracking-tight text-ink">{education.degree}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">{education.institution}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="rounded-md border border-accent/10 bg-accent-soft px-2 py-1 font-mono text-[0.65rem] font-medium text-accent">{education.period}</span>
+              <span className="inline-flex items-center gap-1 text-xs text-ink-soft">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+                  <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
                 </svg>
+                {education.location}
               </span>
-              <div className="min-w-0">
-                <h3 className="font-display text-sm font-semibold leading-snug text-ink">Cursos</h3>
-                <p className="mt-1 text-sm font-medium leading-snug text-ink">{course.title}</p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-soft">{course.institution}</p>
-                <time dateTime={course.date} className="mt-1.5 block font-mono text-[0.65rem] text-ink-faint">
-                  {course.date.split("-").reverse().join("/")}
-                </time>
-              </div>
-            </li>
-          ))}
-        </ul>
+            </div>
+          </div>
+        </section>
+
+        <CourseCarousel courses={education.courses} />
       </motion.div>
     </section>
   );

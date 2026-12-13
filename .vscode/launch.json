@@ -5,7 +5,12 @@
       "name": "Next.js: depurar servidor",
       "type": "node-terminal",
       "request": "launch",
-      "command": "npm.cmd run dev -- --inspect"
+      "command": "npm.cmd run dev -- --inspect",
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**",
+        "!**/turbopack*/**/nodejs/dev/hmr-client.ts"
+      ]
     },
     {
       "name": "Next.js: depurar navegador",
@@ -22,6 +27,11 @@
       "runtimeArgs": ["--inspect"],
       "args": ["dev"],
       "skipFiles": ["<node_internals>/**"],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/**",
+        "!**/node_modules/**",
+        "!**/turbopack*/**/nodejs/dev/hmr-client.ts"
+      ],
       "serverReadyAction": {
         "action": "debugWithEdge",
         "killOnServerStop": true,

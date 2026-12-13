@@ -37,7 +37,7 @@ export function SiteHeader({ softwarePage = false }: { softwarePage?: boolean })
             aria-current={softwarePage ? "page" : undefined}
             className="rounded-full bg-accent px-4 py-1.5 text-xs font-medium text-accent-ink transition-colors hover:bg-accent-strong"
           >
-            Software
+            Mis aplicaciones
           </Link>
         </div>
       </div>

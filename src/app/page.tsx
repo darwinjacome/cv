@@ -42,7 +42,7 @@ export default function Home() {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 sm:px-10">
-        <Hero />
+        <Hero education={education} />
 
         <section id="stack" className="scroll-mt-24 pb-12 sm:pb-16">
           <Reveal>
