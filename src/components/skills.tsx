@@ -266,7 +266,7 @@ export function Skills() {
         ref={tabListRef}
         role="tablist"
         aria-label="Grupos de tecnologías"
-        className="skill-strip relative flex gap-2 overflow-x-auto overscroll-x-contain border-b border-line px-5 py-3 sm:flex-wrap sm:px-8"
+        className="skill-strip relative flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain border-b border-line px-5 py-3 sm:px-8"
       >
         {skillGroups.map((group, index) => (
           <button
@@ -331,14 +331,6 @@ export function Skills() {
             tabIndex={index === activeIndex ? 0 : -1}
             className="w-full min-w-0 shrink-0 snap-start snap-always p-5 focus-visible:-outline-offset-4 sm:p-8"
           >
-            <div className="mb-5 flex flex-wrap items-center gap-3">
-              <h3 className="font-display text-xl font-semibold text-ink sm:text-2xl">
-                {group.label}
-              </h3>
-              <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-xs text-accent">
-                {group.items.length} {group.items.length === 1 ? "tecnología" : "tecnologías"}
-              </span>
-            </div>
             <ul role="list" className="flex flex-wrap gap-2.5">
               {group.items.map((label) => (
                 <li key={label} className="max-w-full">

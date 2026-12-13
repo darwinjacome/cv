@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://darwinjacome.dev";
 
-export const siteUrl = configuredUrl ? new URL(configuredUrl) : undefined;
+export const siteUrl = new URL(configuredUrl);
 
-if (siteUrl && !["https:", "http:"].includes(siteUrl.protocol)) {
+if (!["https:", "http:"].includes(siteUrl.protocol)) {
   throw new Error("NEXT_PUBLIC_SITE_URL debe ser una URL pública con https:// o http://.");
 }
 
@@ -20,8 +20,8 @@ export const site = {
   },
 };
 
-export function absoluteUrl(path: string): string | undefined {
-  return siteUrl ? new URL(path, siteUrl).toString() : undefined;
+export function absoluteUrl(path: string): string {
+  return new URL(path, siteUrl).toString();
 }
 
 export function pageMetadata(path: string, title: string, description: string): Metadata {
@@ -30,7 +30,7 @@ export function pageMetadata(path: string, title: string, description: string): 
   return {
     title,
     description,
-    alternates: url ? { canonical: url } : undefined,
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       locale: "es_EC",

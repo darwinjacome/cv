@@ -2,19 +2,17 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Configuración SEO
 
-Define `NEXT_PUBLIC_SITE_URL` con la URL pública definitiva, incluyendo `https://`,
-en `.env.local` para desarrollo y en las variables de entorno del alojamiento
-antes de compilar para producción. Usa el dominio principal, sin rutas,
-parámetros ni fragmentos. Vuelve a compilar después de cambiarlo.
+El dominio principal está configurado como `https://darwinjacome.dev`.
+Se utiliza para generar las URL canónicas, Open Graph, los datos estructurados
+y los archivos `/sitemap.xml` y `/robots.txt`.
 
-La URL se utiliza para generar las URL canónicas, Open Graph y los archivos
-`/sitemap.xml` y `/robots.txt`. Mientras no esté configurada, se omiten las URL
-canónicas y el sitemap queda sin entradas para evitar publicar dominios de ejemplo
-o `localhost` en buscadores. Los títulos, descripciones, permisos de indexación
-y datos estructurados siguen disponibles.
+Para cambiar de dominio, define `NEXT_PUBLIC_SITE_URL` en `.env.local` o en las
+variables de entorno del alojamiento antes de compilar para producción.
+Incluye `https://` y usa el dominio sin rutas, parámetros ni fragmentos.
+Vuelve a compilar después de cambiarlo.
 
 Después de publicar, verifica el dominio en Google Search Console y envía
-`https://TU_DOMINIO/sitemap.xml`, sustituyendo `TU_DOMINIO` por tu dominio real.
+`https://darwinjacome.dev/sitemap.xml`.
 
 ## Getting Started
 

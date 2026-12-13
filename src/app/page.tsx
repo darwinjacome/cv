@@ -10,26 +10,6 @@ import { absoluteUrl, pageMetadata, site } from "@/lib/seo";
 
 export const metadata = pageMetadata("/", site.title, site.description);
 
-function SectionHeading({
-  eyebrow,
-  children,
-}: {
-  eyebrow: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <p className="flex items-center gap-2.5 font-mono text-xs tracking-[0.16em] uppercase text-accent">
-        <span className="h-2.5 w-2.5 rounded-[3px] bg-accent" aria-hidden="true" />
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-        {children}
-      </h2>
-    </div>
-  );
-}
-
 export default function Home() {
   const visibleExperience = experience.filter((item) => !item.hidden);
   const structuredData = {
@@ -66,7 +46,9 @@ export default function Home() {
 
         <section id="stack" className="scroll-mt-24 pb-12 sm:pb-16">
           <Reveal>
-            <SectionHeading eyebrow="Stack">Tecnologías y habilidades</SectionHeading>
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Tecnologías y habilidades
+            </h2>
           </Reveal>
           <div className="mt-6 sm:mt-8">
             <Skills />
@@ -78,13 +60,15 @@ export default function Home() {
         {/* Experience */}
         <section id="experiencia" className="scroll-mt-24 border-b border-line pb-16 sm:pb-24">
           <Reveal>
-            <SectionHeading eyebrow="Trayectoria">Experiencia profesional</SectionHeading>
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Experiencia profesional
+            </h2>
           </Reveal>
 
           <div className="mt-12">
             {visibleExperience.map((item, i) => (
               <Reveal key={`${item.company}-${item.role}-${item.period}`} delay={i * 40}>
-                <ExperienceRow item={item} isLast={i === visibleExperience.length - 1} />
+                <ExperienceRow item={item} isLast={i === visibleExperience.length - 1} defaultOpen={i === 0} />
               </Reveal>
             ))}
           </div>

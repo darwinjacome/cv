@@ -167,8 +167,9 @@ export function Hero() {
           </span>
           <div className="min-w-0">
             <h2 className="font-display text-sm font-semibold leading-snug text-ink">
-              {education.degree}
+              Formación
             </h2>
+            <p className="mt-1 text-sm font-medium leading-snug text-ink">{education.degree}</p>
             <p className="mt-1 text-xs leading-relaxed text-ink-soft">
               {education.institution}
             </p>

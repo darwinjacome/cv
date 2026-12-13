@@ -1,7 +1,7 @@
 export const profile = {
   name: "Darwin Jácome Z.",
   role: "Líder técnico",
-  roleSecondary: "Full Stack Developer",
+  roleSecondary: "Senior Full Stack Developer",
   email: "dadajacome@hotmail.com",
   phone: "+593 979 053 373",
   linkedin: "linkedin.com/in/darwinjacome",
@@ -39,12 +39,6 @@ export const valueProposition = {
       title: "Gestionar versiones y coordinar despliegues:",
       description:
         "Administrar repositorios, mantener actualizadas, organizar proyectos y coordinar publicaciones de cambios en ambientes de QA y producción, asegurando la correcta implementación de las sistemas.",
-    },
-    {
-      icon: "infrastructure",
-      title: "Impulsar la modernización de la infraestructura tecnológica:",
-      description:
-        "Participar en mejoras de arquitectura, configuración de ambientes, servicios, APIs, almacenamiento NAS y componentes en Azure, buscando mayor disponibilidad, rendimiento y escalabilidad.",
     },
     {
       icon: "business",
@@ -131,6 +125,22 @@ export const stats = [
   { value: String(productionSystems.length), label: "sistemas en producción" },
 ];
 
+export type ExperienceIconKind =
+  | "production"
+  | "balances"
+  | "personnel"
+  | "shipping"
+  | "security"
+  | "installation"
+  | "integration"
+  | "training"
+  | "development"
+  | "optimization"
+  | "business"
+  | "architecture"
+  | "deployments"
+  | "version-control";
+
 export interface ExperienceItem {
   company: string;
   role: string;
@@ -140,7 +150,11 @@ export interface ExperienceItem {
   hidden?: boolean;
   parallel?: boolean;
   highlight: string;
-  intro?: string[];
+  intro?: (string | {
+    text: string;
+    icon: ExperienceIconKind;
+    link?: { label: string; href: string };
+  })[];
   projects?: { name: string; desc: string }[];
   outro?: string;
 }
@@ -155,11 +169,26 @@ export const experience: ExperienceItem[] = [
     highlight:
       "Enlace técnico-ejecutivo con C-Level, liderando análisis, diseño y equipo de desarrollo en sistemas de producción críticos 24/7.",
     intro: [
-      "Enlace técnico-ejecutivo con C-Level para traducir necesidades de negocio en soluciones tecnológicas alineadas con la estrategia organizacional.",
-      "Diseño de arquitectura de sistemas de producción de alta criticidad para empresa líder en exportación de alimentos.",
-      "Gestión y mentoría del equipo de desarrollo: asignación de tareas, revisiones de código y ciclos de feedback continuo.",
-      "Supervisión del pipeline completo de despliegue: integración, testing y releases a producción.",
-      "Administración de Git: estrategia de branching, gestión de permisos y flujos de merge request.",
+      {
+        icon: "business",
+        text: "Enlace técnico-ejecutivo con C-Level para traducir necesidades de negocio en soluciones tecnológicas alineadas con la estrategia organizacional.",
+      },
+      {
+        icon: "architecture",
+        text: "Diseño de arquitectura de sistemas de producción de alta criticidad para empresa líder en exportación de alimentos.",
+      },
+      {
+        icon: "personnel",
+        text: "Gestión y mentoría del equipo de desarrollo: asignación de tareas, revisiones de código y ciclos de feedback continuo.",
+      },
+      {
+        icon: "deployments",
+        text: "Supervisión del pipeline completo de despliegue: integración, testing y releases a producción.",
+      },
+      {
+        icon: "version-control",
+        text: "Administración de Git: estrategia de branching, gestión de permisos y flujos de merge request.",
+      },
     ],
   },
   {
@@ -171,10 +200,34 @@ export const experience: ExperienceItem[] = [
     highlight:
       "Creación de nuevo sistema y nuevos módulos para digitalización y evitar el uso de blocks para llenando manual de información.",
     intro: [
-      "Creación desde cero del sistema web de producción, para registro de liquidación de libras de los lotes procesados, realizando cuadre envío-recepción y eliminación del registro en papel.",
-      "Creación del módulo de Control de Saldos para controlar la producción según los pedidos del cliente.",
-      "Creación desde cero del sistema para solicitar y despachar personal de planta que es prestado de un área a otra",
-      "Creación del módulo de Embarques para registro de bookings (espacios) y así controlar los containers desde su arribo hasta que son despachados a puerto, asociando facturas, ordenes de producción, carga y documentación requerida por Exportaciones."
+      {
+        icon: "production",
+        text: "Creación desde cero del Sistema Web de Producción, para registro de liquidación de libras de los lotes procesados, realizando cuadre envío-recepción y eliminación del registro en papel.",
+      },
+      {
+        icon: "balances",
+        text: "Creación del módulo de Control de Saldos para controlar la producción según los pedidos del cliente.",
+      },      
+      {
+        icon: "personnel",
+        text: "Modifición de Sistema Desktop de Rendimiento para aplicar validación de datos y registros de tiempos.",
+      },
+      {
+        icon: "security",
+        text: "Creación de módulo para descarga de marcaciones desde dispositivos biométricos ZKTeco.",
+      },
+      {
+        icon: "personnel",
+        text: "Creación desde cero del Sistema Web de Mano de Obra para solicitar y despachar personal de planta que es prestado entre Centros de Costo.",
+      },
+      {
+        icon: "shipping",
+        text: "Creación del módulo de Embarques para registro de bookings (espacios) y así controlar los containers desde su arribo hasta que son despachados a puerto, asociando facturas, ordenes de producción, carga y documentación requerida por Exportaciones.",
+      },
+      {
+        icon: "security",
+        text: "Creación de Web API para realizar login desde aplicacion Windows Mobile y Web MVC.",
+      },
     ],
     projects: [],
   },
@@ -200,11 +253,20 @@ export const experience: ExperienceItem[] = [
     location: "Guayaquil, Ecuador",
     current: false,
     highlight:
-      "Liderar implementación y personalización del sistema e-doc para bancos y grandes retailers.",
+      "Liderar implementación y personalización del sistema e-Doc para bancos y grandes retailers.",
     intro: [
-      "Instalación y personalización del sistema e-doc para: Banco Machala, Banco Amazonas, Dole y Aprofe.",
-      "Creación de componentes para integración bidireccional con ERPs de clientes mediante archivos planos, Web Services y Windows Services.",
-      "Capacitación técnica y onboarding de nuevos desarrolladores del equipo.",
+      {
+        icon: "installation",
+        text: "Instalación y personalización del sistema e-Doc para: Banco Amazonas, Dole y Aprofe.",
+      },
+      {
+        icon: "integration",
+        text: "Creación de componentes para integración bidireccional con ERPs de clientes mediante archivos planos, Web Services y Windows Services.",
+      },
+      {
+        icon: "training",
+        text: "Capacitación técnica a los nuevos desarrolladores de la empresa.",
+      },
     ],
   },
   {
@@ -216,37 +278,51 @@ export const experience: ExperienceItem[] = [
     highlight:
       "Desarrollo del core del sistema e-doc e instalación del sistema en los clientes.",
     intro: [
-      "Desarrollo del core del sistema e-doc (facturación electrónica), base del producto estrella de la empresa.",
-      "Optimización del procesamiento masivo de documentos electrónicos mediante multithreading en C#.",
-      "Instalación del sistema en Almacenes Juan ElJuri, EasyNet."
+      {
+        icon: "development",
+        text: "Desarrollo del core del sistema de facturación electrónica (e-Doc) desde la creación de la factura, generación y firma del XML, autorización en el SRI y envío del XML autorizado y RIDE al cliente.",
+      },
+      {
+        icon: "optimization",
+        text: "Optimización del procesamiento masivo de documentos electrónicos mediante multithreading en C#.",
+      },
+      {
+        icon: "installation",
+        text: "Implementación piloto del sistema en Almacenes Juan ElJuri.",
+      },
+      {
+        icon: "installation",
+        text: "Instalación del sistema en EasyNet y Banco Machala.",
+        link: { label: "Banco Machala", href: "https://bmdigital.bancomachala.com/" },
+      }
     ],
   },
 ];
 
 export const skillGroups = [
   {
-    label: "Backend",
-    items: ["C#", ".NET Core / ASP.NET (MVC, Web API, Web Forms)", "VB.NET", "Java", "PHP"],
-  },
-  {
     label: "Frontend",
     items: ["Angular", "TypeScript", "JavaScript", "HTML5", "CSS", "Bootstrap"],
   },
   {
-    label: "Componentes UI",
-    items: ["DevExpress", "Syncfusion", "Telerik"],
+    label: "Backend",
+    items: ["C#", ".NET Core / ASP.NET (MVC, Web API, Web Forms)", "VB.NET", "Java", "PHP"],
   },
   {
     label: "Bases de datos",
     items: ["SQL Server", "MySQL", "Oracle", "PostgreSQL", "ADO.NET", "Entity Framework"],
   },
   {
-    label: "Cloud & DevOps",
-    items: ["Microsoft Azure", "Git (branching strategy, workflows)", "RabbitMQ"],
-  },
-  {
     label: "IA & Datos",
     items: ["GitHub Copilot", "Integración de LLMs en flujos de desarrollo", "Power BI"],
+  },
+  {
+    label: "Componentes UI",
+    items: ["DevExpress", "Syncfusion", "Telerik"],
+  },
+  {
+    label: "Cloud & DevOps",
+    items: ["Microsoft Azure", "Git (branching strategy, workflows)", "RabbitMQ"],
   },
   {
     label: "Reportes",
