@@ -231,7 +231,9 @@ export function ExperienceRow({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="text-ink-soft">{item.role}</p>
+            <p className="font-display text-lg font-semibold leading-snug tracking-tight text-ink sm:text-xl">
+              {item.role}
+            </p>
             {item.current && (
               <span className="inline-flex items-center rounded-full bg-ok-soft px-2 py-0.5 font-mono text-[0.58rem] tracking-[0.12em] uppercase text-ok">
                 Activo

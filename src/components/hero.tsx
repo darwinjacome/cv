@@ -143,19 +143,6 @@ export function Hero() {
               </a>
             </dd>
           </div>
-          <div className="flex items-baseline justify-between gap-3 border-t border-line pt-4">
-            <dt className="shrink-0 text-ink-faint">LinkedIn</dt>
-            <dd className="min-w-0 break-words text-right">
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent underline decoration-transparent underline-offset-4 transition hover:decoration-accent"
-              >
-                {profile.linkedin}
-              </a>
-            </dd>
-          </div>
         </dl>
 
         <div id="formacion" className="mt-5 flex scroll-mt-24 items-start gap-3 border-t border-line pt-5">
@@ -180,6 +167,25 @@ export function Hero() {
             </p>
           </div>
         </div>
+        <ul role="list" className="mt-5 space-y-5 border-t border-line pt-5">
+          {education.courses.map((course) => (
+            <li key={course.title} className="flex items-start gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                  <path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-display text-sm font-semibold leading-snug text-ink">Cursos</h3>
+                <p className="mt-1 text-sm font-medium leading-snug text-ink">{course.title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-ink-soft">{course.institution}</p>
+                <time dateTime={course.date} className="mt-1.5 block font-mono text-[0.65rem] text-ink-faint">
+                  {course.date.split("-").reverse().join("/")}
+                </time>
+              </div>
+            </li>
+          ))}
+        </ul>
       </motion.div>
     </section>
   );

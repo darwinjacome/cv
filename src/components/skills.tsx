@@ -9,6 +9,7 @@ import { MicrosoftOriginal } from "@/components/icons/microsoft";
 import { DevExpressOriginal } from "@/components/icons/devexpress";
 import { SyncfusionOriginal } from "@/components/icons/syncfusion";
 import { TelerikOriginal } from "@/components/icons/telerik";
+import { InfragisticsOriginal } from "@/components/icons/infragistics";
 import { PowerBiOriginal } from "@/components/icons/power-bi";
 import { SoapUiOriginal } from "@/components/icons/soapui";
 
@@ -42,7 +43,8 @@ type IconType = ComponentType<{ size?: number | string }>;
 
 const brandIcons: Record<string, IconType> = {
   "C#": CsharpOriginal,
-  ".NET Core / ASP.NET (MVC, Web API, Web Forms)": DotnetcoreOriginal,
+  ".NET Core": DotnetcoreOriginal,
+  "ASP.NET MVC": DotNetOriginal,
   "VB.NET": VisualbasicOriginal,
   Java: JavaOriginal,
   PHP: PhpOriginal,
@@ -71,6 +73,7 @@ const brandIcons: Record<string, IconType> = {
   DevExpress: DevExpressOriginal,
   Syncfusion: SyncfusionOriginal,
   Telerik: TelerikOriginal,
+  Infragistics: InfragisticsOriginal,
   "Power BI": PowerBiOriginal,
   Android: AndroidOriginal,
   SoapUI: SoapUiOriginal,
@@ -145,7 +148,6 @@ function FallbackIcon({ kind }: { kind: Glyph }) {
 }
 
 const shortLabels: Record<string, string> = {
-  ".NET Core / ASP.NET (MVC, Web API, Web Forms)": ".NET Core / ASP.NET",
   "Git (branching strategy, workflows)": "Git",
   "Integración de LLMs en flujos de desarrollo": "IA generativa / LLMs",
 };

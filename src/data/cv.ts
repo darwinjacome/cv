@@ -302,39 +302,31 @@ export const experience: ExperienceItem[] = [
 export const skillGroups = [
   {
     label: "Frontend",
-    items: ["Angular", "TypeScript", "JavaScript", "HTML5", "CSS", "Bootstrap"],
+    items: ["Angular", "TypeScript", "Android", "JavaScript", "HTML5", "CSS", "Bootstrap", "ASP.NET MVC"],
   },
   {
     label: "Backend",
-    items: ["C#", ".NET Core / ASP.NET (MVC, Web API, Web Forms)", "VB.NET", "Java", "PHP"],
+    items: ["C#", ".NET Core", "VB.NET", "Java", "PHP"],
   },
   {
     label: "Bases de datos",
     items: ["SQL Server", "MySQL", "Oracle", "PostgreSQL", "ADO.NET", "Entity Framework"],
   },
   {
-    label: "IA & Datos",
-    items: ["GitHub Copilot", "Integración de LLMs en flujos de desarrollo", "Power BI"],
+    label: "Herramientas",
+    items: ["Visual Studio 2026", "VS Code", "Postman", "SoapUI", "GitHub Copilot", "Integración de LLMs en flujos de desarrollo", "Git (branching strategy, workflows)"],
+  },
+  {
+    label: "Cloud",
+    items: ["Microsoft Azure", "RabbitMQ"],
   },
   {
     label: "Componentes UI",
-    items: ["DevExpress", "Syncfusion", "Telerik"],
-  },
-  {
-    label: "Cloud & DevOps",
-    items: ["Microsoft Azure", "Git (branching strategy, workflows)", "RabbitMQ"],
+    items: ["DevExpress", "Syncfusion", "Telerik", "Infragistics"],
   },
   {
     label: "Reportes",
-    items: ["Stimulsoft Reports", "Crystal Reports", "Report Viewer"],
-  },
-  {
-    label: "Herramientas",
-    items: ["Visual Studio 2026", "VS Code", "Postman", "SoapUI"],
-  },
-  {
-    label: "Desarrollo móvil",
-    items: ["Android"],
+    items: ["Stimulsoft Reports", "Crystal Reports", "Report Viewer", "Power BI"],
   },
 ];
 
@@ -343,4 +335,11 @@ export const education = {
   degree: "Ingeniería en Sistemas Computacionales",
   period: "2009 - 2013",
   location: "Milagro, Ecuador",
+  courses: [
+    {
+      title: "Curso Apps de Inteligencia Artificial con C# y Azure",
+      institution: "Código Facilito",
+      date: "2026-02-07",
+    },
+  ],
 };
