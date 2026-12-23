@@ -20,6 +20,7 @@ import DotNetOriginal from "devicons-react/lib/icons/DotNetOriginal";
 import VisualbasicOriginal from "devicons-react/lib/icons/VisualbasicOriginal";
 import JavaOriginal from "devicons-react/lib/icons/JavaOriginal";
 import PhpOriginal from "devicons-react/lib/icons/PhpOriginal";
+import SymfonyOriginal from "devicons-react/lib/icons/SymfonyOriginal";
 import AngularOriginal from "devicons-react/lib/icons/AngularOriginal";
 import TypescriptOriginal from "devicons-react/lib/icons/TypescriptOriginal";
 import JavascriptOriginal from "devicons-react/lib/icons/JavascriptOriginal";
@@ -30,6 +31,7 @@ import MicrosoftsqlserverPlain from "devicons-react/lib/icons/Microsoftsqlserver
 import MysqlOriginal from "devicons-react/lib/icons/MysqlOriginal";
 import OracleOriginal from "devicons-react/lib/icons/OracleOriginal";
 import PostgresqlOriginal from "devicons-react/lib/icons/PostgresqlOriginal";
+import SqliteOriginal from "devicons-react/lib/icons/SqliteOriginal";
 import EntityframeworkcoreOriginal from "devicons-react/lib/icons/EntityframeworkcoreOriginal";
 import AzureOriginal from "devicons-react/lib/icons/AzureOriginal";
 import AmazonwebservicesOriginalWordmark from "devicons-react/lib/icons/AmazonwebservicesOriginalWordmark";
@@ -51,9 +53,12 @@ const brandIcons: Record<string, IconType> = {
   ".NET Core": DotnetcoreOriginal,
   SignalR: DotNetOriginal,
   "ASP.NET MVC": DotNetOriginal,
+  "Windows Forms": DotNetOriginal,
+  "ASP.NET Web API": DotNetOriginal,
   "VB.NET": VisualbasicOriginal,
   Java: JavaOriginal,
   PHP: PhpOriginal,
+  Symfony: SymfonyOriginal,
   Angular: AngularOriginal,
   TypeScript: TypescriptOriginal,
   JavaScript: JavascriptOriginal,
@@ -61,9 +66,11 @@ const brandIcons: Record<string, IconType> = {
   CSS: Css3Original,
   Bootstrap: BootstrapOriginal,
   "SQL Server": MicrosoftsqlserverPlain,
+  SSMS: MicrosoftsqlserverPlain,
   MySQL: MysqlOriginal,
   Oracle: OracleOriginal,
   PostgreSQL: PostgresqlOriginal,
+  SQLite: SqliteOriginal,
   "ADO.NET": DotNetOriginal,
   "Entity Framework": EntityframeworkcoreOriginal,
   "Microsoft Azure": AzureOriginal,

@@ -3,10 +3,6 @@ import { Reveal } from "@/components/reveal";
 import { valueProposition } from "@/data/cv";
 
 const illustrations: Partial<Record<(typeof valueProposition.items)[number]["icon"], { src: string; alt: string }>> = {
-  direction: {
-    src: "/technology-direction.webp",
-    alt: "Panel de gestión tecnológica conectado con servidores, proyectos y sistemas de producción",
-  },
   continuity: {
     src: "/operational-continuity.webp",
     alt: "Servidores protegidos por un escudo, con monitoreo, gestión de usuarios y herramientas de soporte",

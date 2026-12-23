@@ -1,6 +1,6 @@
 export const profile = {
   name: "Darwin Jácome Z.",
-  role: "Líder técnico",
+  role: "Coordinador · Líder técnico",
   roleSecondary: "Senior Full Stack Developer",
   email: "dadajacome@hotmail.com",
   phone: "+593 979 053 373",
@@ -17,12 +17,6 @@ export const valueProposition = {
   title: "Perfil profesional",
   items: [
     {
-      icon: "direction",
-      title: "Dirigir y fortalecer el desarrollo tecnológico:",
-      description:
-        "Coordinar proyectos, implementar mejoras funcionales integrales y atender requerimientos en los sistemas de producción y gestión empresarial, garantizando la continuidad y contribuyendo a la eficiencia operativa y a la toma de decisiones de la organización.",
-    },
-    {
       icon: "projects",
       title: "Liderar y coordinar proyectos de desarrollo:",
       description:
@@ -38,13 +32,13 @@ export const valueProposition = {
       icon: "deployments",
       title: "Gestionar versiones y coordinar despliegues:",
       description:
-        "Administrar repositorios, mantener actualizadas, organizar proyectos y coordinar publicaciones de cambios en ambientes de QA y producción, asegurando la correcta implementación de las sistemas.",
+        "Administrar y mantener actualizados los repositorios, organizar proyectos y coordinar despliegue de cambios en ambientes de QA y producción, asegurando la correcta implementación de las sistemas.",
     },
     {
       icon: "business",
       title: "Visión de negocio:",
       description:
-        "Comunicación directa con el C-Level para convertir los objetivos del negocio en soluciones concretas.",
+        "Comunicación directa con el C-Level para convertir los objetivos del negocio en soluciones concretas. Coordinar proyectos, implementar mejoras funcionales integrales y atender requerimientos en los sistemas de producción y gestión empresarial, garantizando la continuidad y contribuyendo a la eficiencia operativa y a la toma de decisiones de la organización.",
     },
   ],
 } as const;
@@ -170,12 +164,8 @@ export const experience: ExperienceItem[] = [
       "Enlace técnico-ejecutivo con C-Level, liderando análisis, diseño y equipo de desarrollo en sistemas de producción críticos 24/7.",
     intro: [
       {
-        icon: "business",
-        text: "Enlace técnico-ejecutivo con C-Level para traducir necesidades de negocio en soluciones tecnológicas alineadas con la estrategia organizacional.",
-      },
-      {
         icon: "architecture",
-        text: "Diseño de arquitectura de sistemas de producción de alta criticidad para empresa líder en exportación de alimentos.",
+        text: "Diseño de arquitectura de sistemas de producción de alta criticidad para empresa líder en exportación de camarón ecuatoriano.",
       },
       {
         icon: "personnel",
@@ -302,19 +292,19 @@ export const experience: ExperienceItem[] = [
 export const skillGroups = [
   {
     label: "Herramientas",
-    items: ["Visual Studio 2026", "VS Code", "Git (branching strategy, workflows)", "Android Studio", "NetBeans", "Eclipse", "Postman", "SoapUI", "GitHub Copilot", "Claude", "Codex", "Cursor"],
+    items: ["Visual Studio 2026", "VS Code", "SSMS", "Git (branching strategy, workflows)", "Android Studio", "NetBeans", "Eclipse", "Postman", "SoapUI", "GitHub Copilot", "Claude", "Codex", "Cursor"],
   },
   {
     label: "Frontend",
-    items: ["Angular", "ASP.NET MVC", "TypeScript", "Android", "JavaScript", "HTML5", "CSS", "Bootstrap"],
+    items: ["Angular", "ASP.NET MVC", "Windows Forms", "TypeScript", "Android", "JavaScript", "HTML5", "CSS", "Bootstrap"],
   },
   {
     label: "Backend",
-    items: ["C#", ".NET Core", "SignalR", "VB.NET", "PHP", "Java"],
+    items: ["C#", ".NET Core", "ASP.NET Web API", "SignalR", "VB.NET", "PHP", "Symfony", "Java"],
   },
   {
     label: "Bases de datos",
-    items: ["SQL Server", "MySQL", "Oracle", "PostgreSQL", "ADO.NET", "Entity Framework"],
+    items: ["SQL Server", "MySQL", "Oracle", "PostgreSQL", "SQLite", "ADO.NET", "Entity Framework"],
   },
   {
     label: "Cloud",
