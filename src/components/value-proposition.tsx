@@ -1,16 +1,16 @@
-import Image from "next/image";
+import type { ComponentType } from "react";
 import { Reveal } from "@/components/reveal";
+import { OperationalContinuity } from "@/components/operational-continuity";
+import { DeploymentIllustration } from "@/components/deployment-illustration";
+import { BusinessVisionIllustration } from "@/components/business-vision-illustration";
+import { ProjectLeadershipIllustration } from "@/components/project-leadership-illustration";
 import { valueProposition } from "@/data/cv";
 
-const illustrations: Partial<Record<(typeof valueProposition.items)[number]["icon"], { src: string; alt: string }>> = {
-  continuity: {
-    src: "/operational-continuity.webp",
-    alt: "Servidores protegidos por un escudo, con monitoreo, gestión de usuarios y herramientas de soporte",
-  },
-  business: {
-    src: "/business-vision.webp",
-    alt: "Objetivo de negocio conectado con comunicación ejecutiva, crecimiento y soluciones de software",
-  },
+const illustrations: Partial<Record<(typeof valueProposition.items)[number]["icon"], ComponentType>> = {
+  projects: ProjectLeadershipIllustration,
+  continuity: OperationalContinuity,
+  deployments: DeploymentIllustration,
+  business: BusinessVisionIllustration,
 };
 
 export function ValueProposition() {
@@ -27,12 +27,12 @@ export function ValueProposition() {
       <div className="mt-6 rounded-2xl border border-line bg-surface p-6 sm:mt-8 sm:p-9">
         <ul role="list" className="space-y-7">
           {valueProposition.items.map((item, index) => {
-            const illustration = illustrations[item.icon];
+            const Illustration = illustrations[item.icon];
 
             return (
               <li key={item.icon}>
                 <Reveal delay={index * 60}>
-                  <div className={illustration ? "grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_15rem]" : undefined}>
+                  <div className={Illustration ? "grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_15rem]" : undefined}>
                     <div>
                       <h3 className="font-display text-lg font-semibold leading-snug text-ink">
                         {item.title}
@@ -41,16 +41,7 @@ export function ValueProposition() {
                         {item.description}
                       </p>
                     </div>
-                    {illustration && (
-                      <Image
-                        src={illustration.src}
-                        alt={illustration.alt}
-                        width={960}
-                        height={640}
-                        sizes="(min-width: 768px) 240px, 80vw"
-                        className="h-auto w-full rounded-xl border border-line"
-                      />
-                    )}
+                    {Illustration && <Illustration />}
                   </div>
                 </Reveal>
               </li>

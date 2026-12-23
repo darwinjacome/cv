@@ -1,0 +1,121 @@
+.connection,
+.messages circle,
+.growth,
+.bar,
+.targetRing,
+.targetPulse,
+.arrow,
+.dashboard,
+.status circle {
+  opacity: 0;
+}
+
+.connection {
+  stroke-dasharray: 16 64;
+}
+
+.growth,
+.bar {
+  stroke-dasharray: 1;
+}
+
+.targetRing {
+  stroke-dasharray: 0.16 0.34;
+}
+
+.targetPulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.arrow {
+  stroke-dasharray: 24 100;
+}
+
+.dashboard {
+  stroke-dasharray: 0.4 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connection {
+    opacity: 0.95;
+    animation: connect 1.8s linear infinite;
+  }
+
+  .connectionDelayed {
+    animation-delay: -0.9s;
+  }
+
+  .messages circle {
+    filter: drop-shadow(0 0 5px #7bbdff);
+    animation: conversation 2.1s ease-in-out infinite;
+  }
+
+  .growth,
+  .bar {
+    filter: drop-shadow(0 0 5px #91c9ff);
+    animation: growth 3.6s ease-in-out infinite;
+  }
+
+  .targetRing {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 6px #73b3ff);
+    animation: target 5s linear infinite;
+  }
+
+  .targetPulse {
+    animation: achievement 3.2s ease-out infinite;
+  }
+
+  .targetPulseDelayed {
+    animation-delay: -1.6s;
+  }
+
+  .arrow {
+    opacity: 0.85;
+    animation: focus 2.2s linear infinite;
+  }
+
+  .dashboard {
+    opacity: 0.85;
+    animation: dashboard 1.8s linear infinite;
+  }
+
+  .status circle {
+    animation: conversation 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes connect {
+  to { stroke-dashoffset: -80; }
+}
+
+@keyframes conversation {
+  0%, 70%, 100% { opacity: 0.1; }
+  25%, 40% { opacity: 1; }
+}
+
+@keyframes growth {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  20% { opacity: 1; }
+  65%, 80% { stroke-dashoffset: 0; opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes target {
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes achievement {
+  0% { transform: scale(0.7); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+@keyframes focus {
+  to { stroke-dashoffset: -124; }
+}
+
+@keyframes dashboard {
+  to { stroke-dashoffset: -1; }
+}

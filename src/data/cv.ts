@@ -165,7 +165,7 @@ export const experience: ExperienceItem[] = [
     intro: [
       {
         icon: "architecture",
-        text: "Diseño de arquitectura de sistemas de producción de alta criticidad para empresa líder en exportación de camarón ecuatoriano.",
+        text: "Diseño de arquitectura de sistemas de producción de alta criticidad para empresa líder en exportación de camarón.",
       },
       {
         icon: "personnel",

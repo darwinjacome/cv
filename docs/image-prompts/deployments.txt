@@ -1,0 +1,10 @@
+Tool: built-in image_gen
+Asset: public/deployments.webp
+Style reference: public/operational-continuity.webp
+
+Use case: stylized-concept.
+Asset type: new 3D illustration for the 'Gestionar versiones y coordinar despliegues' section of a professional software engineering portfolio.
+Input image 1: STYLE REFERENCE ONLY. Create a NEW scene; do not reuse the shield, heartbeat monitor, user card or wrench. Match the reference's polished soft 3D rendering, matte white and pale gray materials, cobalt blue #2b49e0 and light blue accents, rounded forms, soft studio shadows and pale cool off-white background.
+Subject: version control flowing through QA validation into production deployment. Three clear compact objects arranged horizontally on one low rounded white platform: on the LEFT a large upright white repository tile with a raised blue branching/version-control symbol; in the CENTER a slightly taller upright white quality-validation panel with three blue checkmarks and short abstract horizontal bars; on the RIGHT a small stack of white production server modules with round blue status LEDs, with a small blue-and-white cloud and upward deployment arrow above them. Connect the three stages with clean visible cobalt blue cable paths. The connections should be visibly separated from the objects so they can later receive animated data highlights.
+Composition: centered landscape 3:2, front-facing slight isometric perspective, generous empty margin, strong clear silhouettes readable at 240px wide. Approximately place the repository around 24% width / 50% height, QA around 50% width / 43% height, servers around 76% width / 53% height; cloud above the right servers. Keep the stage objects and all connections inside the canvas.
+Constraints: no words, no letters, no numbers, no logos, no watermark, no people, no screenshot or webpage layout. An illustration asset only. Crisp and restrained, matching the reference's blue and white enterprise illustration style.

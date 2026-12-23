@@ -1,0 +1,134 @@
+.flow,
+.branch,
+.commits circle,
+.check,
+.serverLights circle,
+.serverBar,
+.cloudSignal,
+.upload {
+  opacity: 0;
+}
+
+.flow {
+  stroke-dasharray: 24 96;
+}
+
+.branch {
+  stroke-dasharray: 16 72;
+}
+
+.check,
+.upload {
+  stroke-dasharray: 1;
+}
+
+.serverBar {
+  stroke-dasharray: 0.4 0.6;
+}
+
+.cloudSignal {
+  stroke-dasharray: 16 54;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flow {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 5px #8fcaff);
+    animation: transfer 1.8s linear infinite;
+  }
+
+  .flowDelayed {
+    animation-delay: -0.9s;
+  }
+
+  .branch {
+    opacity: 0.8;
+    animation: branch 2.2s linear infinite;
+  }
+
+  .commits circle {
+    filter: drop-shadow(0 0 8px #6cb9ff);
+    animation: commit 3.6s ease-in-out infinite;
+  }
+
+  .commits circle:nth-child(2) {
+    animation-delay: -1.2s;
+  }
+
+  .commits circle:nth-child(3) {
+    animation-delay: -2.4s;
+  }
+
+  .check {
+    filter: drop-shadow(0 0 5px #8ac8ff);
+    animation: verify 4.8s ease-in-out infinite;
+  }
+
+  .serverLights circle {
+    filter: drop-shadow(0 0 6px #73bfff);
+    animation: activity 1.8s ease-in-out infinite;
+  }
+
+  .serverLights circle:nth-child(3n + 2) {
+    animation-delay: -0.6s;
+  }
+
+  .serverLights circle:nth-child(3n) {
+    animation-delay: -1.2s;
+  }
+
+  .serverBar {
+    opacity: 0.85;
+    animation: progress 1.8s linear infinite;
+  }
+
+  .cloudSignal {
+    opacity: 0.95;
+    animation: cloud 1.6s linear infinite;
+  }
+
+  .upload {
+    filter: drop-shadow(0 0 8px #8ac8ff);
+    animation: publish 4.8s ease-in-out infinite;
+  }
+}
+
+@keyframes transfer {
+  to { stroke-dashoffset: -120; }
+}
+
+@keyframes branch {
+  to { stroke-dashoffset: -88; }
+}
+
+@keyframes commit {
+  0%, 70%, 100% { opacity: 0; }
+  25%, 40% { opacity: 0.9; }
+}
+
+@keyframes verify {
+  0%, 20% { stroke-dashoffset: 1; opacity: 0; }
+  30% { opacity: 1; }
+  50%, 75% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes activity {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+@keyframes progress {
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes cloud {
+  to { stroke-dashoffset: -70; }
+}
+
+@keyframes publish {
+  0%, 45% { stroke-dashoffset: 1; opacity: 0; }
+  55% { opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}

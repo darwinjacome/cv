@@ -1,0 +1,100 @@
+.connection,
+.messages circle,
+.team circle,
+.task,
+.progress,
+.validation,
+.approval {
+  opacity: 0;
+}
+
+.connection {
+  stroke-dasharray: 20 80;
+}
+
+.progress {
+  stroke-dasharray: 0.4 0.6;
+}
+
+.validation,
+.approval {
+  stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connection {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 5px #8bc8ff);
+    animation: coordinate 1.8s linear infinite;
+  }
+
+  .connectionDelayed {
+    animation-delay: -0.9s;
+  }
+
+  .messages circle {
+    filter: drop-shadow(0 0 6px #87c6ff);
+    animation: communicate 2.7s ease-in-out infinite;
+  }
+
+  .team circle {
+    filter: drop-shadow(0 0 7px #78bdff);
+    animation: communicate 3.2s ease-in-out infinite;
+  }
+
+  .team circle:nth-child(2) {
+    animation-delay: -1.6s;
+  }
+
+  .task {
+    filter: drop-shadow(0 0 4px #96ceff);
+    animation: task 4.8s ease-in-out infinite;
+  }
+
+  .progress {
+    opacity: 0.85;
+    animation: progress 2s linear infinite;
+  }
+
+  .validation {
+    filter: drop-shadow(0 0 5px #8bc8ff);
+    animation: validate 4.8s ease-in-out infinite;
+  }
+
+  .approval {
+    filter: drop-shadow(0 0 9px #81bfff);
+    animation: approve 4.8s ease-in-out infinite;
+  }
+}
+
+@keyframes coordinate {
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes communicate {
+  0%, 70%, 100% { opacity: 0.05; }
+  25%, 40% { opacity: 0.95; }
+}
+
+@keyframes task {
+  0%, 55%, 100% { opacity: 0; }
+  20%, 35% { opacity: 0.8; }
+}
+
+@keyframes progress {
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes validate {
+  0%, 15% { stroke-dashoffset: 1; opacity: 0; }
+  25% { opacity: 1; }
+  50%, 70% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes approve {
+  0%, 45% { stroke-dashoffset: 1; opacity: 0; }
+  55% { opacity: 1; }
+  80% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}

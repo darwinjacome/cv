@@ -1,0 +1,151 @@
+.artwork {
+  position: relative;
+}
+
+.illustration {
+  contain: layout paint;
+}
+
+.heartbeat {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.lights circle,
+.shield,
+.screenScan,
+.meter,
+.orbit,
+.halo,
+.particle {
+  opacity: 0;
+}
+
+.connection {
+  opacity: 0;
+  stroke-dasharray: 18 68;
+}
+
+.meter {
+  stroke-dasharray: 0.45 0.55;
+}
+
+.orbit {
+  stroke-dasharray: 70 150;
+}
+
+.halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heartbeat {
+    filter: drop-shadow(0 0 5px #b1e5ff);
+    animation: heartbeat 2.2s ease-in-out infinite;
+  }
+
+  .screenScan {
+    animation: scan 2.2s ease-in-out infinite;
+  }
+
+  .connection {
+    opacity: 0.95;
+    animation: flow 1.5s linear infinite;
+  }
+
+  .connection:nth-child(even) {
+    animation-delay: -0.75s;
+  }
+
+  .lights circle {
+    filter: drop-shadow(0 0 5px #78bdff);
+    animation: activity 1.8s ease-in-out infinite;
+  }
+
+  .lights circle:nth-child(3n + 2) {
+    animation-delay: -0.6s;
+  }
+
+  .lights circle:nth-child(3n) {
+    animation-delay: -1.2s;
+  }
+
+  .meter {
+    opacity: 0.85;
+    animation: meter 1.6s linear infinite;
+  }
+
+  .meter:nth-child(even) {
+    animation-delay: -0.8s;
+  }
+
+  .orbit {
+    opacity: 0.5;
+    animation: orbit 6s linear infinite;
+  }
+
+  .halo {
+    animation: halo 3.2s ease-out infinite;
+  }
+
+  .haloDelayed {
+    animation-delay: -1.6s;
+  }
+
+  .shield {
+    filter: drop-shadow(0 0 9px #77abff);
+    animation: protection 2.4s ease-in-out infinite;
+  }
+
+  .particle {
+    animation: drift 3s ease-in-out infinite;
+  }
+}
+
+@keyframes heartbeat {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  10% { opacity: 1; }
+  65%, 85% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -86; }
+}
+
+@keyframes scan {
+  0% { transform: translateX(0); opacity: 0; }
+  20%, 75% { opacity: 0.35; }
+  100% { transform: translateX(165px); opacity: 0; }
+}
+
+@keyframes meter {
+  to { stroke-dashoffset: -1; }
+}
+
+@keyframes orbit {
+  to { stroke-dashoffset: -440; }
+}
+
+@keyframes halo {
+  0% { transform: scale(0.85); opacity: 0; }
+  25% { opacity: 0.45; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes drift {
+  0% { transform: translateY(8px); opacity: 0; }
+  25%, 65% { opacity: 0.8; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+
+@keyframes activity {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+@keyframes protection {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.85; }
+}
